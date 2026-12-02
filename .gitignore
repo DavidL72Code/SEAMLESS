@@ -30,6 +30,8 @@
 !/scripts/daily.mjs
 !/scripts/tryon.mjs
 !/scripts/gemini-relay.mjs
+!/scripts/account.mjs
+!/scripts/daily-hub.mjs
 !/shared/
 /shared/*
 !/shared/gemini.js

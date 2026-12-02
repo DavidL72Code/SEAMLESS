@@ -1,5 +1,6 @@
 // Minimal .env reader shared by the dev server and the live check. No dependencies.
-// Each app reads <repo>/.env first, then <repo>/<app>/.env (app values win).
+// Each app reads <repo>/.env, then <repo>/.env.local (written by `neon deploy` / `neon env pull`), then <repo>/<app>/.env
+// (later files win).
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -22,7 +23,7 @@ export function readEnv(file) {
 
 // The process environment comes first and the files override it, so a host with no .env (Render) reads its dashboard
 // variables, and a local .env still wins on this machine.
-export const appEnv = (root, app) => ({ ...process.env, ...readEnv(path.join(root, '.env')), ...(app ? readEnv(path.join(root, app, '.env')) : {}) });
+export const appEnv = (root, app) => ({ ...process.env, ...readEnv(path.join(root, '.env')), ...readEnv(path.join(root, '.env.local')), ...(app ? readEnv(path.join(root, app, '.env')) : {}) });
 
 // Only these names ever reach the browser (served as <app>/env.js). Everything else in .env stays on the server.
 export const BROWSER_KEYS = ['GEMINI_API_KEY', 'GEMINI_MODEL'];

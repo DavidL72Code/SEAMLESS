@@ -160,7 +160,7 @@ Notifications sent today: ${sentToday()} of ${NOTES_PER_DAY}. Quiet hours ${st.p
           const r = await gcal.events(new Date(`${from}T00:00`), new Date(`${to}T23:59`));
           st.events = Object.values({ ...Object.fromEntries((st.events || []).map((e) => [e.id, e])), ...Object.fromEntries(r.events.map((e) => [e.id, e])) })
             .filter((e) => dayKey(e.end || e.start) >= dayKey(now())).slice(0, 100); // what the page shows next to each look
-          return { source: r.source === 'sample' ? 'a sample week (no calendar connected)' : 'Google Calendar', events: r.events.map(wrap) };
+          return { source: r.source === 'sample' ? 'a sample week (no calendar connected)' : r.source === 'none' ? 'no calendar connected: plan each day from the weather and the closet' : 'Google Calendar', events: r.events.map(wrap) };
         } },
       { name: 'get_forecast', description: 'Daily weather for a place: low, high, feels-like low, rain chance, wind. One call covers a date range of up to 16 days.',
         parameters: { type: 'object', properties: { place: { type: 'string' }, from: { type: 'string' }, to: { type: 'string' } }, required: ['place'] },

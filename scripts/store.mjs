@@ -18,14 +18,16 @@ export function fileStore(dir) {
     putDoc(name, value) { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(doc(name), JSON.stringify(value), { mode: 0o600 }); },
     delDoc(name) { fs.rmSync(doc(name), { force: true }); },
     async getBlob(name) { try { return { data: fs.readFileSync(path.join(imgDir, name)) }; } catch { return null; } },
-    async putBlob(name, data) { fs.mkdirSync(imgDir, { recursive: true }); fs.writeFileSync(path.join(imgDir, name), data); },
+    async putBlob(name, data) { const f = path.join(imgDir, name); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data, { mode: 0o600 }); },
     async delBlob(name) { fs.rmSync(path.join(imgDir, name), { force: true }); },
+    async listBlobs(prefix) { try { return fs.readdirSync(path.join(imgDir, prefix)).map((f) => prefix + f); } catch { return []; } },
     flush: async () => {},
   };
 }
 
-/** Postgres store. `query(sql, params)` returns { rows } (a pg Pool's query, or PGlite's in tests). */
-export function pgStore(query) {
+/** Postgres store. `query(sql, params)` returns { rows } (a pg Pool's query, or PGlite's in tests); `setup` runs the
+ *  schema, over a direct connection when there is one (Neon: DDL goes around the PgBouncer pooler). */
+export function pgStore(query, setup = query) {
   const cache = new Map();
   let chain = Promise.resolve(); // writes reach the database in the order they were made
   const queue = (sql, params) => {
@@ -33,7 +35,7 @@ export function pgStore(query) {
     return chain;
   };
   const ready = (async () => {
-    for (const s of SCHEMA.split(';').map((x) => x.trim()).filter(Boolean)) await query(s);
+    for (const s of SCHEMA.split(';').map((x) => x.trim()).filter(Boolean)) await setup(s);
     for (const r of (await query('select name, value from seamless_docs')).rows) cache.set(r.name, r.value);
   })();
   return {
@@ -52,19 +54,26 @@ export function pgStore(query) {
       await query('insert into seamless_blobs (name, type, data) values ($1, $2, $3) on conflict (name) do update set type = excluded.type, data = excluded.data, updated_at = now()', [name, type, data]);
     },
     async delBlob(name) { await query('delete from seamless_blobs where name = $1', [name]); },
+    async listBlobs(prefix) { return (await query("select name from seamless_blobs where name like $1 escape '\\'", [prefix.replace(/[\\%_]/g, '\\$&') + '%'])).rows.map((r) => r.name); },
     flush: () => chain,
   };
 }
 
-/** The store for this server: Postgres when DATABASE_URL is set, else files in dataDir. */
-export async function openStore({ url = process.env.DATABASE_URL, dataDir }) {
+/** The store for this server: Postgres when `url` (DATABASE_URL, Neon's pooled string) is set, else files in dataDir.
+ *  node-postgres with a small pool, as Neon recommends for a long-running Node server. */
+export async function openStore({ url, unpooledUrl, dataDir }) {
   if (!url) return fileStore(dataDir);
   const { default: pg } = await import('pg');
   // Neon (and most hosts) need TLS; a local database usually doesn't
-  const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url);
-  const pool = new pg.Pool({ connectionString: url, max: 5, idleTimeoutMillis: 30000, ...(local ? {} : { ssl: { rejectUnauthorized: true } }) });
+  const tls = (u) => (/@(localhost|127\.0\.0\.1)[:/]/.test(u) ? {} : { ssl: { rejectUnauthorized: true } });
+  // Neon's strings say sslmode=require, which pg already treats as verify-full (and warns about); say so outright
+  const strict = (u) => u && u.replace(/([?&]sslmode=)(prefer|require|verify-ca)\b/, '$1verify-full');
+  url = strict(url); unpooledUrl = strict(unpooledUrl);
+  const pool = new pg.Pool({ connectionString: url, max: 5, idleTimeoutMillis: 30000, ...tls(url) });
   pool.on('error', (e) => console.error('[store] idle connection dropped:', e.message)); // Neon suspends idle computes
-  const store = pgStore((sql, params) => pool.query(sql, params));
+  let setup;
+  if (unpooledUrl) setup = async (sql) => { const c = new pg.Client({ connectionString: unpooledUrl, ...tls(unpooledUrl) }); await c.connect(); try { return await c.query(sql); } finally { await c.end(); } };
+  const store = pgStore((sql, params) => pool.query(sql, params), setup);
   await store.ready;
   return store;
 }

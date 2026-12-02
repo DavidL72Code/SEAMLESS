@@ -229,6 +229,22 @@
           <div class="pc-text"><div class="pc-name" id="pcName">Your profile</div><div class="pc-sub" id="pcSub">Saved on this device only</div></div>
         </div>
 
+        <section class="set-group" aria-labelledby="gAccount" id="accountGroup">
+          <h2 id="gAccount">Account</h2>
+          <form class="set-list" id="authForm" novalidate>
+            <label class="set-row"><span class="set-label">Email</span><span class="set-ctl"><input id="authEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" required /></span></label>
+            <label class="set-row"><span class="set-label">Password</span><span class="set-ctl"><input id="authPass" type="password" autocomplete="current-password" minlength="8" placeholder="8 or more characters" required /></span></label>
+          </form>
+          <div class="auth-actions" id="authActions"><button class="btn primary" id="authGo" type="submit" form="authForm">Sign in</button><button class="btn" id="authMode" type="button">Create an account</button></div>
+          <div class="set-list" id="authSignedIn" hidden>
+            <div class="set-row"><span class="set-label">Signed in</span><span class="set-ctl" id="authWho"></span></div>
+            <div class="set-row"><span class="set-label">Sync</span><span class="set-ctl sync-state" id="syncState" aria-live="polite"></span></div>
+          </div>
+          <div class="auth-actions" id="authOutRow" hidden><button class="btn" id="authOut" type="button">Sign out</button></div>
+          <p class="field-err" id="authErr" aria-live="polite"></p>
+          <p class="hint" id="authHint">Sign in to keep your closet on every device. It's stored encrypted.</p>
+        </section>
+
         <section class="set-group" aria-labelledby="gProfile">
           <h2 id="gProfile">Profile</h2>
           <div class="set-list">
@@ -255,6 +271,7 @@
             <div class="set-row"><span class="set-label">Google Calendar</span><span class="set-ctl" id="gcalCtl"><span class="muted">Checking</span></span></div>
           </div>
           <p class="hint">Each morning, and when your calendar, the forecast, or your laundry changes, Seamless plans what to wear from clothes you own that fit. At most 2 notifications a day, none from 10pm to 7am. Your calendar is read only, on this computer.</p>
+          <p class="hint" id="dailySignIn" hidden>Sign in above to have Daily plan your days.</p>
         </section>
 
         <section class="set-group" aria-labelledby="gTry">
@@ -458,6 +475,7 @@
   <script src="core.js"></script>
   <script src="places.js"></script>
   <script src="db.js"></script>
+  <script src="account.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

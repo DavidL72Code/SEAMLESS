@@ -1,5 +1,6 @@
 // Demo social API for Seamless, served by the dev server. Profiles are shared with anyone who can reach this
-// server (your machine, your Wi-Fi, or the hosted site). Data lives in the store (scripts/store.mjs): Postgres when
+// server (your machine, your Wi-Fi, or the hosted site). A profile belongs to the account that published it (signed in),
+// or, signed out, to whoever holds the secret token its first publish returned. Data lives in the store (scripts/store.mjs): Postgres when
 // hosted, else <repo>/.seamless-data/, which the static server never serves. No accounts: the first publish of a username returns a secret token, and only
 // that token can update or delete it. Sample profiles are read-only and marked sample: true.
 import fs from 'node:fs';
@@ -11,7 +12,7 @@ const USER_RE = /^[a-z0-9_.]{2,30}$/;
 const MAX_BODY = 40 * 1024 * 1024;
 const MAX_PIECES = 300, MAX_OUTFITS = 100;
 
-export function createSocial(root, store = fileStore(process.env.SEAMLESS_DATA ? path.resolve(process.env.SEAMLESS_DATA) : path.join(root, '.seamless-data'))) {
+export function createSocial(root, store = fileStore(process.env.SEAMLESS_DATA ? path.resolve(process.env.SEAMLESS_DATA) : path.join(root, '.seamless-data')), { userOf = async () => null } = {}) {
   const db = store.getDoc('profiles') || { profiles: {} };
   db.profiles ||= {};
   const save = () => store.putDoc('profiles', db);
@@ -25,7 +26,8 @@ export function createSocial(root, store = fileStore(process.env.SEAMLESS_DATA ?
   } catch {}
 
   const send = (res, status, body) => { res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(body)); };
-  const publicView = (p) => ({ username: p.username, displayName: p.displayName || '', bio: p.bio || '', sample: !!p.sample, updatedAt: p.updatedAt, pieces: p.pieces || [], outfits: p.outfits || [] });
+  const publicView = (p) => ({ // never the owner id or token hash
+     username: p.username, displayName: p.displayName || '', bio: p.bio || '', sample: !!p.sample, updatedAt: p.updatedAt, pieces: p.pieces || [], outfits: p.outfits || [] });
   const summary = (p, q) => {
     const pieces = p.pieces || [];
     const brands = [...new Set(pieces.map((x) => x.brand).filter(Boolean))].slice(0, 3);
@@ -78,13 +80,15 @@ export function createSocial(root, store = fileStore(process.env.SEAMLESS_DATA ?
         if (req.method === 'GET') return existing ? send(res, 200, publicView(existing)) : send(res, 404, { error: 'No public profile with that name.' }), true;
         const body = await readBody(req);
         if (existing?.sample) return send(res, 409, { error: 'That name belongs to a sample profile.' }), true;
-        if (existing && existing.tokenHash !== hash(body.token)) return send(res, 403, { error: 'That username is taken on this server.' }), true;
+        const me = await userOf(req).catch(() => null);
+        const owns = existing && ((existing.ownerId && me && existing.ownerId === me.id) || (body.token && existing.tokenHash === hash(body.token)));
+        if (existing && !owns) return send(res, 403, { error: 'That username is taken on this server.' }), true;
         if (req.method === 'DELETE') {
           if (existing) { (existing.pieces || []).forEach((x) => { const f = /\/api\/img\/([^?]+)/.exec(x.image || ''); if (f) store.delBlob(f[1]).catch(() => {}); }); delete db.profiles[u]; save(); }
           return send(res, 200, { ok: true }), true;
         }
         if (req.method === 'PUT') {
-          const token = existing ? body.token : crypto.randomBytes(24).toString('hex');
+          const token = existing ? null : crypto.randomBytes(24).toString('hex');
           const oldImg = new Map((existing?.pieces || []).map((x) => [x.id, x.image]));
           const pieces = (await Promise.all((Array.isArray(body.pieces) ? body.pieces : []).slice(0, MAX_PIECES).map(async (x) => ({
             id: str(x.id, 60), name: str(x.name, 80), category: str(x.category, 20), type: str(x.type, 40), brand: str(x.brand, 60), sizeLabel: str(x.sizeLabel, 20),
@@ -93,7 +97,7 @@ export function createSocial(root, store = fileStore(process.env.SEAMLESS_DATA ?
           })))).filter((x) => x.id && x.image);
           const ids = new Set(pieces.map((x) => x.id));
           const outfits = (Array.isArray(body.outfits) ? body.outfits : []).slice(0, MAX_OUTFITS).map((o) => ({ id: str(o.id, 60), name: str(o.name, 80), why: str(o.why, 300), itemIds: (o.itemIds || []).map((i) => str(i, 60)).filter((i) => ids.has(i)) })).filter((o) => o.itemIds.length >= 2);
-          db.profiles[u] = { username: u, displayName: str(body.displayName, 60), bio: str(body.bio, 160), sample: false, tokenHash: hash(token), updatedAt: Date.now(), pieces, outfits };
+          db.profiles[u] = { username: u, displayName: str(body.displayName, 60), bio: str(body.bio, 160), sample: false, tokenHash: existing ? existing.tokenHash : hash(token), ownerId: existing?.ownerId || me?.id || undefined, updatedAt: Date.now(), pieces, outfits };
           save();
           return send(res, 200, { ok: true, token: existing ? undefined : token, pieces: pieces.length, outfits: outfits.length }), true;
         }

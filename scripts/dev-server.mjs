@@ -13,6 +13,8 @@ import { createDaily } from './daily.mjs';
 import { createTryOn } from './tryon.mjs';
 import { createGeminiRelay } from './gemini-relay.mjs';
 import { openStore } from './store.mjs';
+import { createAccounts } from './account.mjs';
+import { createDailyHub } from './daily-hub.mjs';
 
 const root = path.resolve(process.argv[2] || '.');
 const port = +(process.env.PORT || 5173);
@@ -32,11 +34,18 @@ const tryon = createTryOn({ token: () => appEnv(root, 'seam').HF_TOKEN || '', cf
 const relay = createGeminiRelay({ key: () => appEnv(root, 'seam').GEMINI_API_KEY || '', perHour: +(process.env.GEMINI_RELAY_PER_HOUR || 120) });
 const dataDir = process.env.SEAMLESS_DATA ? path.resolve(process.env.SEAMLESS_DATA) : path.join(root, '.seamless-data');
 // Postgres when DATABASE_URL is set (hosted), else files in dataDir
-const store = await openStore({ dataDir });
+const dbEnv = appEnv(root, 'seam');
+const store = await openStore({ url: dbEnv.DATABASE_URL, unpooledUrl: dbEnv.DATABASE_URL_UNPOOLED, dataDir });
 console.log(`Data: ${store.kind === 'postgres' ? 'Postgres (DATABASE_URL)' : dataDir}`);
-const social = createSocial(root, store); // Seamless People: shared profiles for this demo server
+// accounts: sign-in through Neon Auth (NEON_AUTH_BASE_URL), each closet synced encrypted (SEAMLESS_DATA_KEY)
+const accounts = createAccounts({ store, baseUrl: () => appEnv(root, 'seam').NEON_AUTH_BASE_URL || '', dataKey: () => appEnv(root, 'seam').SEAMLESS_DATA_KEY || '' });
+const social = createSocial(root, store, { userOf: accounts.userOf }); // Seamless People: shared profiles for this demo server
 const gcal = createGcal({ dataDir, store, env: () => appEnv(root, 'seam') });
-const daily = createDaily({ root, dataDir, store, env: () => appEnv(root, 'seam'), gcal });
+// Daily: one planner per signed-in account when accounts are on; without them (local, no Neon Auth) one for this machine
+const perAccount = accounts.enabled();
+const hub = perAccount ? createDailyHub({ root, store, sealed: accounts.sealed, env: () => appEnv(root, 'seam') }) : null;
+const daily = perAccount ? null : createDaily({ root, dataDir, store, env: () => appEnv(root, 'seam'), gcal });
+console.log(`Daily: ${perAccount ? 'one per account' : 'one for this machine'}`);
 
 // the page must be opened by a local name: a DNS-rebinding page arrives from 127.0.0.1 too, but under its own Host
 const localName = (h) => /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(h || '');
@@ -55,9 +64,17 @@ http.createServer((req, res) => {
   if (url.startsWith('/api/') && !allowedApi(req)) { res.writeHead(403); return res.end(); }
   if (['/api/links', '/api/resale', '/api/stores', '/api/photos', '/api/sizeguide', '/api/sizechart', '/api/brandsite', '/api/sitemap'].includes(url)) { Promise.resolve(links(req, res, url)).catch(fail(res)); return; }
   if (hosted && url.startsWith('/api/gemini/')) { Promise.resolve(relay(req, res, url)).catch(fail(res)); return; }
+  if (url.startsWith('/api/auth/') || url === '/api/me' || url.startsWith('/api/me/')) { Promise.resolve(accounts.handle(req, res, url)).catch(fail(res)); return; }
   if (url.startsWith('/api/tryon/')) { Promise.resolve(tryon.handle(req, res, url)).catch(fail(res)); return; }
   if (url.startsWith('/api/gcal/')) { Promise.resolve(gcal.handle(req, res, url)).catch(fail(res)); return; }
-  if (url === '/api/daily' || url.startsWith('/api/daily/')) { Promise.resolve(daily.handle(req, res, url)).catch(fail(res)); return; }
+  if (url === '/api/daily' || url.startsWith('/api/daily/')) {
+    if (!hub) { Promise.resolve(daily.handle(req, res, url)).catch(fail(res)); return; }
+    accounts.userOf(req).then((user) => {
+      if (!user) { res.writeHead(401, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ error: 'Sign in to use Daily.' })); }
+      return hub.handle(req, res, url, user);
+    }).catch(fail(res));
+    return;
+  }
   if (url.startsWith('/api/')) { Promise.resolve(social(req, res, url)).catch(fail(res)); return; }
   if (url.split('/').some((seg) => seg.startsWith('.'))) { res.writeHead(404); return res.end('Not found'); }
   const envMatch = /^\/([^/]+)\/env\.js$/.exec(url);
