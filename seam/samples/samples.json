@@ -1,0 +1,291 @@
+[
+  {
+    "username": "sample.maya",
+    "displayName": "Maya (sample)",
+    "bio": "Sample profile: easy denim and soft knits.",
+    "pieces": [
+      {
+        "id": "maya-jeans",
+        "name": "Mid wash straight jeans",
+        "category": "bottom",
+        "type": "jeans",
+        "brand": "Uniqlo",
+        "sizeLabel": "27",
+        "source": "Uniqlo, 5th Ave",
+        "colors": [
+          "blue"
+        ],
+        "pattern": "solid",
+        "image": "/seam/samples/photos/maya-jeans.webp"
+      },
+      {
+        "id": "maya-sweater",
+        "name": "Charcoal knit sweater",
+        "category": "top",
+        "type": "sweater",
+        "brand": "Uniqlo",
+        "sizeLabel": "S",
+        "source": "Gift from my sister",
+        "colors": [
+          "charcoal"
+        ],
+        "pattern": "solid",
+        "image": "/seam/samples/photos/maya-sweater.webp"
+      },
+      {
+        "id": "maya-oxford",
+        "name": "Light blue oxford shirt",
+        "category": "top",
+        "type": "oxford shirt",
+        "brand": "Everlane",
+        "sizeLabel": "S",
+        "source": "Everlane online sale",
+        "colors": [
+          "light blue"
+        ],
+        "pattern": "solid",
+        "image": "/seam/samples/photos/maya-oxford.webp"
+      },
+      {
+        "id": "maya-dress",
+        "name": "Brown knit midi dress",
+        "category": "dress",
+        "type": "midi dress",
+        "brand": "Uniqlo",
+        "sizeLabel": "S",
+        "source": "Uniqlo online",
+        "colors": [
+          "brown"
+        ],
+        "pattern": "solid",
+        "image": "/seam/samples/photos/maya-dress.webp"
+      },
+      {
+        "id": "maya-loafers",
+        "name": "Brown penny loafers",
+        "category": "shoes",
+        "type": "loafers",
+        "brand": "G.H. Bass",
+        "sizeLabel": "7.5",
+        "source": "Nordstrom Rack",
+        "colors": [
+          "brown"
+        ],
+        "pattern": "solid",
+        "image": "/seam/samples/photos/maya-loafers.webp"
+      }
+    ],
+    "outfits": [
+      {
+        "id": "maya-o1",
+        "name": "Sunday market",
+        "why": "Soft knit over straight denim, grounded by loafers.",
+        "itemIds": [
+          "maya-sweater",
+          "maya-jeans",
+          "maya-loafers"
+        ]
+      },
+      {
+        "id": "maya-o2",
+        "name": "Gallery night",
+        "why": "A knit midi dress with loafers.",
+        "itemIds": [
+          "maya-dress",
+          "maya-loafers"
+        ]
+      }
+    ]
+  },
+  {
+    "username": "sample.jordan",
+    "displayName": "Jordan (sample)",
+    "bio": "Sample profile: workwear and sneakers.",
+    "pieces": [
+      {
+        "id": "jordan-hoodie",
+        "name": "Taupe pullover hoodie",
+        "category": "top",
+        "type": "hoodie",
+        "brand": "Uniqlo",
+        "sizeLabel": "L",
+        "source": "Uniqlo, SoHo",
+        "colors": [
+          "taupe"
+        ],
+        "pattern": "solid",
+        "image": "/seam/samples/photos/jordan-hoodie.webp"
+      },
+      {
+        "id": "jordan-cargos",
+        "name": "Beige cargo pants",
+        "category": "bottom",
+        "type": "cargo pants",
+        "brand": "Uniqlo",
+        "sizeLabel": "32",
+        "source": "Uniqlo online",
+        "colors": [
+          "beige"
+        ],
+        "pattern": "solid",
+        "image": "/seam/samples/photos/jordan-cargos.webp"
+      },
+      {
+        "id": "jordan-af1",
+        "name": "White Air Force 1s",
+        "category": "shoes",
+        "type": "sneakers",
+        "brand": "Nike",
+        "sizeLabel": "10",
+        "source": "Nike app",
+        "colors": [
+          "white"
+        ],
+        "pattern": "solid",
+        "image": "/seam/samples/photos/jordan-af1.webp"
+      },
+      {
+        "id": "jordan-tee",
+        "name": "Cream crew tee",
+        "category": "top",
+        "type": "t-shirt",
+        "brand": "Uniqlo",
+        "sizeLabel": "L",
+        "source": "Uniqlo 3-pack",
+        "colors": [
+          "cream"
+        ],
+        "pattern": "solid",
+        "image": "/seam/samples/photos/jordan-tee.webp"
+      },
+      {
+        "id": "jordan-bomber",
+        "name": "Black MA-1 bomber",
+        "category": "outerwear",
+        "type": "bomber jacket",
+        "brand": "Uniqlo",
+        "sizeLabel": "L",
+        "source": "Found on Depop",
+        "colors": [
+          "black"
+        ],
+        "pattern": "solid",
+        "image": "/seam/samples/photos/jordan-bomber.webp"
+      }
+    ],
+    "outfits": [
+      {
+        "id": "jordan-o1",
+        "name": "Off-duty",
+        "why": "Hoodie and cargos with clean white sneakers.",
+        "itemIds": [
+          "jordan-hoodie",
+          "jordan-cargos",
+          "jordan-af1"
+        ]
+      },
+      {
+        "id": "jordan-o2",
+        "name": "Cool evening",
+        "why": "A black bomber over a cream tee for a breezy night.",
+        "itemIds": [
+          "jordan-bomber",
+          "jordan-tee",
+          "jordan-cargos",
+          "jordan-af1"
+        ]
+      }
+    ]
+  },
+  {
+    "username": "sample.alex",
+    "displayName": "Alex (sample)",
+    "bio": "Sample profile: smart casual for work.",
+    "pieces": [
+      {
+        "id": "alex-blazer",
+        "name": "Charcoal knit blazer",
+        "category": "outerwear",
+        "type": "blazer",
+        "brand": "Uniqlo",
+        "sizeLabel": "M",
+        "source": "Uniqlo, Boston",
+        "colors": [
+          "charcoal"
+        ],
+        "pattern": "solid",
+        "image": "/seam/samples/photos/alex-blazer.webp"
+      },
+      {
+        "id": "alex-chinos",
+        "name": "Stone chinos",
+        "category": "bottom",
+        "type": "chinos",
+        "brand": "Uniqlo",
+        "sizeLabel": "32x30",
+        "source": "Uniqlo online",
+        "colors": [
+          "stone"
+        ],
+        "pattern": "solid",
+        "image": "/seam/samples/photos/alex-chinos.webp"
+      },
+      {
+        "id": "alex-breton",
+        "name": "Grey striped tee",
+        "category": "top",
+        "type": "long-sleeve tee",
+        "brand": "Uniqlo",
+        "sizeLabel": "M",
+        "source": "Uniqlo online",
+        "colors": [
+          "white",
+          "grey"
+        ],
+        "pattern": "striped",
+        "image": "/seam/samples/photos/alex-breton.webp"
+      },
+      {
+        "id": "alex-boots",
+        "name": "Brown Chelsea boots",
+        "category": "shoes",
+        "type": "chelsea boots",
+        "brand": "Thursday Boots",
+        "sizeLabel": "9",
+        "source": "Thursday Boots online",
+        "colors": [
+          "brown"
+        ],
+        "pattern": "solid",
+        "image": "/seam/samples/photos/alex-boots.webp"
+      },
+      {
+        "id": "alex-shorts",
+        "name": "Black shorts",
+        "category": "bottom",
+        "type": "shorts",
+        "brand": "Uniqlo",
+        "sizeLabel": "32",
+        "source": "Uniqlo online",
+        "colors": [
+          "black"
+        ],
+        "pattern": "solid",
+        "image": "/seam/samples/photos/alex-shorts.webp"
+      }
+    ],
+    "outfits": [
+      {
+        "id": "alex-o1",
+        "name": "Client lunch",
+        "why": "A knit blazer over a striped tee keeps it sharp but relaxed.",
+        "itemIds": [
+          "alex-blazer",
+          "alex-breton",
+          "alex-chinos",
+          "alex-boots"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="1200" height="840" role="img" aria-label="Seamless agent architecture">
+<title>Seamless agent architecture</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#6b6b78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1f9d63" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1200" height="840" fill="#ffffff"/>
+<text x="600" y="34" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1d1d24">Seamless: an agent you ask, an agent that wakes on its own, and code as the referee</text>
+<rect x="120" y="56" width="560" height="56" rx="12" fill="#f4f4f6" stroke="#9a9aa6" stroke-width="1.4"/>
+<text x="400.0" y="74.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#1d1d24">You, in the Ask box</text>
+<text x="400.0" y="95.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#55556a">a request in your words, plus a location, voice, photo, video, or document</text>
+<line x1="400" y1="112" x2="400" y2="140" stroke="#6b6b78" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="120" y="142" width="560" height="56" rx="12" fill="#fff4e5" stroke="#e08a1e" stroke-width="1.4"/>
+<text x="400.0" y="160.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#7a4300">Guard</text>
+<text x="400.0" y="181.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9a5a12">refuses take-over, run-this-code, and private-data requests</text>
+<line x1="400" y1="198" x2="400" y2="226" stroke="#6b6b78" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="40" y="228" width="720" height="92" rx="12" fill="#eeedff" stroke="#635bff" stroke-width="1.4"/>
+<text x="400.0" y="254.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#2a2580">Lead agent (Gemini Flash-Lite, function calling)</text>
+<text x="400.0" y="275.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">works out what a request needs, asks when something is missing, chains specialists</text>
+<text x="400.0" y="296.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">own tools: get_closet, get_forecast, propose_plan, style_guide, reply, ask_user, finish</text>
+<rect x="40" y="380" width="132" height="84" rx="12" fill="#eeedff" stroke="#635bff" stroke-width="1.4"/>
+<text x="106.0" y="402.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#2a2580">Stylist</text>
+<text x="106.0" y="423.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">one occasion</text>
+<text x="106.0" y="444.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">propose_outfits</text>
+<path d="M320 320 L106.0 378" fill="none" stroke="#6b6b78" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="187" y="380" width="132" height="84" rx="12" fill="#eeedff" stroke="#635bff" stroke-width="1.4"/>
+<text x="253.0" y="402.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#2a2580">Shopping</text>
+<text x="253.0" y="423.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">the exact piece</text>
+<text x="253.0" y="444.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">search, finish</text>
+<path d="M360 320 L253.0 378" fill="none" stroke="#6b6b78" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="334" y="380" width="132" height="84" rx="12" fill="#eeedff" stroke="#635bff" stroke-width="1.4"/>
+<text x="400.0" y="402.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#2a2580">Sizing</text>
+<text x="400.0" y="423.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">which size</text>
+<text x="400.0" y="444.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">read_product, size_up</text>
+<path d="M400 320 L400.0 378" fill="none" stroke="#6b6b78" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="481" y="380" width="132" height="84" rx="12" fill="#eeedff" stroke="#635bff" stroke-width="1.4"/>
+<text x="547.0" y="402.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#2a2580">Fit</text>
+<text x="547.0" y="423.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">unmarked pieces</text>
+<text x="547.0" y="444.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">gauge_fit</text>
+<path d="M440 320 L547.0 378" fill="none" stroke="#6b6b78" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="628" y="380" width="132" height="84" rx="12" fill="#eeedff" stroke="#635bff" stroke-width="1.4"/>
+<text x="694.0" y="402.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#2a2580">Look</text>
+<text x="694.0" y="423.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">a photo</text>
+<text x="694.0" y="444.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">propose_matches</text>
+<path d="M480 320 L694.0 378" fill="none" stroke="#6b6b78" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="40" y="352" text-anchor="start" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#4b45b8">five specialists, called as tools</text>
+<rect x="800" y="56" width="360" height="56" rx="12" fill="#f4f4f6" stroke="#9a9aa6" stroke-width="1.4"/>
+<text x="980.0" y="74.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#1d1d24">Wakes on its own</text>
+<text x="980.0" y="95.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#55556a">each morning; when the calendar, forecast, or laundry changes</text>
+<line x1="980" y1="112" x2="980" y2="140" stroke="#6b6b78" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="800" y="142" width="360" height="322" rx="12" fill="#eeedff" stroke="#635bff" stroke-width="1.4"/>
+<text x="980.0" y="183.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#2a2580">Daily agent</text>
+<text x="980.0" y="204.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">owns one goal: dressed right for the next 7 days,</text>
+<text x="980.0" y="225.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">nothing left to the last minute</text>
+<text x="980.0" y="246.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8"></text>
+<text x="980.0" y="267.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">decides, per event: a look, a to-do with a time,</text>
+<text x="980.0" y="288.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">a question, or nothing needed (and why)</text>
+<text x="980.0" y="309.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8"></text>
+<text x="980.0" y="330.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">tools: get_calendar, get_forecast, get_closet,</text>
+<text x="980.0" y="351.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">plan_look, add_prep, notify, ask_user,</text>
+<text x="980.0" y="372.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">skip_event, remember, done</text>
+<text x="980.0" y="393.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8"></text>
+<text x="980.0" y="414.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">code: forecast first, to-dos before events,</text>
+<text x="980.0" y="435.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b45b8">2 notifications a day, none at night</text>
+<rect x="40" y="524" width="1120" height="92" rx="12" fill="#e7f6ee" stroke="#1f9d63" stroke-width="1.4"/>
+<text x="600.0" y="550.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#0d5236">Code checks every answer before you see it, and sends problems back naming the fix</text>
+<text x="600.0" y="571.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#1c7a4f">style.js: colors, patterns, layers, warmth for the hours you are out, formality, occasion rules   ·   core.js: fit gauge, size math, plan rules</text>
+<text x="600.0" y="592.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#1c7a4f">shopping: photo check on every listing   ·   daily: every upcoming event has a decision before it can finish</text>
+<line x1="88.0" y1="464" x2="88.0" y2="522" stroke="#6b6b78" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="124.0" y1="522" x2="124.0" y2="466" stroke="#1f9d63" stroke-width="1.6" marker-end="url(#b)"/>
+<line x1="235.0" y1="464" x2="235.0" y2="522" stroke="#6b6b78" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="271.0" y1="522" x2="271.0" y2="466" stroke="#1f9d63" stroke-width="1.6" marker-end="url(#b)"/>
+<line x1="382.0" y1="464" x2="382.0" y2="522" stroke="#6b6b78" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="418.0" y1="522" x2="418.0" y2="466" stroke="#1f9d63" stroke-width="1.6" marker-end="url(#b)"/>
+<line x1="529.0" y1="464" x2="529.0" y2="522" stroke="#6b6b78" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="565.0" y1="522" x2="565.0" y2="466" stroke="#1f9d63" stroke-width="1.6" marker-end="url(#b)"/>
+<line x1="676.0" y1="464" x2="676.0" y2="522" stroke="#6b6b78" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="712.0" y1="522" x2="712.0" y2="466" stroke="#1f9d63" stroke-width="1.6" marker-end="url(#b)"/>
+<line x1="950" y1="464" x2="950" y2="522" stroke="#6b6b78" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="1010" y1="522" x2="1010" y2="466" stroke="#1f9d63" stroke-width="1.6" marker-end="url(#b)"/>
+<rect x="40" y="676" width="212" height="70" rx="12" fill="#f2f2f0" stroke="#8c8a80" stroke-width="1.4"/>
+<text x="146.0" y="701.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#33322c">Your closet</text>
+<text x="146.0" y="722.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5c5a52">on this device, synced locally</text>
+<line x1="146.0" y1="616" x2="146.0" y2="674" stroke="#6b6b78" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="267" y="676" width="212" height="70" rx="12" fill="#f2f2f0" stroke="#8c8a80" stroke-width="1.4"/>
+<text x="373.0" y="701.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#33322c">Gemini API</text>
+<text x="373.0" y="722.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5c5a52">Flash-Lite first, falls back when busy</text>
+<line x1="373.0" y1="616" x2="373.0" y2="674" stroke="#6b6b78" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="494" y="676" width="212" height="70" rx="12" fill="#f2f2f0" stroke="#8c8a80" stroke-width="1.4"/>
+<text x="600.0" y="701.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#33322c">Open-Meteo, Nominatim</text>
+<text x="600.0" y="722.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5c5a52">daily and hourly weather</text>
+<line x1="600.0" y1="616" x2="600.0" y2="674" stroke="#6b6b78" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="721" y="676" width="212" height="70" rx="12" fill="#f2f2f0" stroke="#8c8a80" stroke-width="1.4"/>
+<text x="827.0" y="701.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#33322c">Google Calendar</text>
+<text x="827.0" y="722.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5c5a52">read only, or a sample week</text>
+<line x1="827.0" y1="616" x2="827.0" y2="674" stroke="#6b6b78" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="948" y="676" width="212" height="70" rx="12" fill="#f2f2f0" stroke="#8c8a80" stroke-width="1.4"/>
+<text x="1054.0" y="701.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#33322c">Dev server (local)</text>
+<text x="1054.0" y="722.0" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5c5a52">stores, links, People, Daily</text>
+<line x1="1054.0" y1="616" x2="1054.0" y2="674" stroke="#6b6b78" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="40" y="789" width="14" height="14" rx="3" fill="#f4f4f6" stroke="#9a9aa6" stroke-width="1.2"/>
+<text x="60" y="800" text-anchor="start" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#55556a">You</text>
+<rect x="106.7" y="789" width="14" height="14" rx="3" fill="#fff4e5" stroke="#e08a1e" stroke-width="1.2"/>
+<text x="126.7" y="800" text-anchor="start" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#55556a">Guard (code, before any model call)</text>
+<rect x="394.2" y="789" width="14" height="14" rx="3" fill="#eeedff" stroke="#635bff" stroke-width="1.2"/>
+<text x="414.2" y="800" text-anchor="start" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#55556a">Agent (Gemini, chooses its tools)</text>
+<rect x="667.9000000000001" y="789" width="14" height="14" rx="3" fill="#e7f6ee" stroke="#1f9d63" stroke-width="1.2"/>
+<text x="687.9000000000001" y="800" text-anchor="start" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#55556a">Code (checks, math, rules: the referee)</text>
+<rect x="983.0000000000001" y="789" width="14" height="14" rx="3" fill="#f2f2f0" stroke="#8c8a80" stroke-width="1.2"/>
+<text x="1003.0000000000001" y="800" text-anchor="start" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#55556a">Data and services</text>
+</svg>

@@ -1,0 +1,94 @@
+// Live-reload dev server. Serves the repo root and reloads open pages when any app file changes.
+//   npm run dev            -> http://localhost:5173/switchback/
+// No dependencies: a tiny static server plus a Server-Sent Events channel.
+// <app>/env.js is generated from .env (repo root, then <app>/.env); dotfiles themselves are never served.
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { appEnv, browserEnvScript } from './env.mjs';
+import { createSocial } from './social.mjs';
+import { createLinkCheck } from './links.mjs';
+import { createGcal } from './gcal.mjs';
+import { createDaily } from './daily.mjs';
+import { createTryOn } from './tryon.mjs';
+import { createGeminiRelay } from './gemini-relay.mjs';
+import { openStore } from './store.mjs';
+
+const root = path.resolve(process.argv[2] || '.');
+const port = +(process.env.PORT || 5173);
+// this machine only, unless HOST says otherwise (HOST=0.0.0.0 to open it on the local network)
+const host = process.env.HOST || '127.0.0.1';
+// Hosted mode (Render): SEAMLESS_ORIGINS lists the sites that may call /api, e.g. https://seamless.vercel.app. Requests
+// that carry another Origin are refused; there is no live reload. Unset, this stays a localhost-only dev server.
+const origins = (process.env.SEAMLESS_ORIGINS || '').split(',').map((o) => o.trim().replace(/\/$/, '')).filter(Boolean);
+const hosted = origins.length > 0;
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const SNIPPET = `<script>(()=>{const es=new EventSource('/__reload?app='+encodeURIComponent(location.pathname.split('/')[1]||''));es.onmessage=(e)=>{if(e.data==='css'){document.querySelectorAll('link[rel=stylesheet]').forEach((l)=>{const u=new URL(l.href);if(u.origin!==location.origin)return;u.searchParams.set('v',Date.now());l.href=u.href;});}else location.reload();};})();</script>`;
+const clients = new Map(); // response -> app folder it was opened from, so an edit only reloads that app
+const links = createLinkCheck(); // Seamless: checks the shop links the AI finds
+const tryon = createTryOn({ token: () => appEnv(root, 'seam').HF_TOKEN || '', cf: () => { const e = appEnv(root, 'seam'); return { account: e.CF_ACCOUNT_ID, token: e.CF_API_TOKEN }; } }); // Seamless: try-on through one server token (optional; the page calls the Spaces itself)
+// Seamless Daily: the agent that wakes on its own, and the Google Calendar it reads (private state stays in dataDir)
+// hosted mode: visitors without their own key use the server's (GEMINI_RELAY_PER_HOUR caps each visitor, default 120)
+const relay = createGeminiRelay({ key: () => appEnv(root, 'seam').GEMINI_API_KEY || '', perHour: +(process.env.GEMINI_RELAY_PER_HOUR || 120) });
+const dataDir = process.env.SEAMLESS_DATA ? path.resolve(process.env.SEAMLESS_DATA) : path.join(root, '.seamless-data');
+// Postgres when DATABASE_URL is set (hosted), else files in dataDir
+const store = await openStore({ dataDir });
+console.log(`Data: ${store.kind === 'postgres' ? 'Postgres (DATABASE_URL)' : dataDir}`);
+const social = createSocial(root, store); // Seamless People: shared profiles for this demo server
+const gcal = createGcal({ dataDir, store, env: () => appEnv(root, 'seam') });
+const daily = createDaily({ root, dataDir, store, env: () => appEnv(root, 'seam'), gcal });
+
+// the page must be opened by a local name: a DNS-rebinding page arrives from 127.0.0.1 too, but under its own Host
+const localName = (h) => /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(h || '');
+const allowedApi = (req) => localName(req.headers.host) || (hosted && (!req.headers.origin || origins.includes(req.headers.origin)));
+const fail = (res) => (e) => { console.error(e); if (!res.headersSent) res.writeHead(500); res.end(); };
+
+http.createServer((req, res) => {
+  let url;
+  try { url = decodeURIComponent(req.url.split('?')[0]); } catch { res.writeHead(400); return res.end('Bad URL'); }
+  if (url === '/__reload' && !hosted) {
+    res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive' });
+    res.write(': connected\n\n');
+    clients.set(res, new URL(req.url, 'http://x').searchParams.get('app') || ''); req.on('close', () => clients.delete(res));
+    return;
+  }
+  if (url.startsWith('/api/') && !allowedApi(req)) { res.writeHead(403); return res.end(); }
+  if (['/api/links', '/api/resale', '/api/stores', '/api/photos', '/api/sizeguide', '/api/sizechart', '/api/brandsite', '/api/sitemap'].includes(url)) { Promise.resolve(links(req, res, url)).catch(fail(res)); return; }
+  if (hosted && url.startsWith('/api/gemini/')) { Promise.resolve(relay(req, res, url)).catch(fail(res)); return; }
+  if (url.startsWith('/api/tryon/')) { Promise.resolve(tryon.handle(req, res, url)).catch(fail(res)); return; }
+  if (url.startsWith('/api/gcal/')) { Promise.resolve(gcal.handle(req, res, url)).catch(fail(res)); return; }
+  if (url === '/api/daily' || url.startsWith('/api/daily/')) { Promise.resolve(daily.handle(req, res, url)).catch(fail(res)); return; }
+  if (url.startsWith('/api/')) { Promise.resolve(social(req, res, url)).catch(fail(res)); return; }
+  if (url.split('/').some((seg) => seg.startsWith('.'))) { res.writeHead(404); return res.end('Not found'); }
+  const envMatch = /^\/([^/]+)\/env\.js$/.exec(url);
+  if (envMatch && fs.existsSync(path.join(root, envMatch[1], 'index.html'))) {
+    // the API key only goes to pages opened on this machine, never to other devices on the network
+    const local = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress) && localName(req.headers.host);
+    res.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' });
+    return res.end(browserEnvScript(appEnv(root, envMatch[1]), { includeSecrets: local, relay: hosted }));
+  }
+  let p = path.join(root, url);
+  if (!p.startsWith(root)) { res.writeHead(403); return res.end(); }
+  if (fs.existsSync(p) && fs.statSync(p).isDirectory()) {
+    if (!url.endsWith('/')) { res.writeHead(302, { Location: url + '/' }); return res.end(); }
+    p = path.join(p, 'index.html');
+  }
+  if (!fs.existsSync(p)) { res.writeHead(404); return res.end('Not found'); }
+  const ext = path.extname(p);
+  let body = fs.readFileSync(p);
+  if (ext === '.html' && !hosted) body = body.toString().replace('</body>', `${SNIPPET}</body>`);
+  res.writeHead(200, { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+  res.end(body);
+}).listen(port, host, () => console.log(hosted ? `Hosted API on ${host}:${port} for ${origins.join(', ')}` : `Dev server with live reload: http://localhost:${port}/switchback/  (also /seam/ and /spotter/)`));
+
+let t;
+if (!hosted) fs.watch(root, { recursive: true }, (_, file) => {
+  if (!file || /(^|\/)(node_modules|tests|scripts|\.git)\//.test(file) || !/(\.(html|css|js)|(^|\/)\.env)$/.test(file)) return;
+  clearTimeout(t);
+  t = setTimeout(() => {
+    const kind = file.endsWith('.css') ? 'css' : 'reload', app = file.split('/')[0];
+    console.log(`changed ${file} -> ${kind}`);
+    // files outside an app folder (shared/, the root .env) reload everything
+    clients.forEach((a, c) => { if (!file.includes('/') || app === 'shared' || a === app) c.write(`data: ${kind}\n\n`); });
+  }, 60);
+});

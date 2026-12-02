@@ -1,0 +1,45 @@
+# This repo publishes only Seamless. Everything is ignored by default and the app's files are listed back in below,
+# so the other hackathon projects in this folder never get pushed.
+/*
+!/.gitignore
+!/package.json
+!/package-lock.json
+
+# the app (served by Vercel, root directory seam/)
+!/seam/
+/seam/.env
+/seam/.env.*
+!/seam/.env.example
+/seam/.impeccable/
+/seam/mockups/
+# research transcripts and try-on test photos of people: not needed to run, not ours to publish
+/seam/docs/research/
+/seam/docs/tryon/
+/seam/env.js
+
+# the server (Render: node scripts/dev-server.mjs) and only the modules it loads
+!/scripts/
+/scripts/*
+!/scripts/dev-server.mjs
+!/scripts/env.mjs
+!/scripts/store.mjs
+!/scripts/social.mjs
+!/scripts/links.mjs
+!/scripts/stores.mjs
+!/scripts/gcal.mjs
+!/scripts/daily.mjs
+!/scripts/tryon.mjs
+!/scripts/gemini-relay.mjs
+!/shared/
+/shared/*
+!/shared/gemini.js
+
+# never commit secrets or local data, wherever they end up
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.seamless-data/
+node_modules/
+.DS_Store

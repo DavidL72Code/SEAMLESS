@@ -1,0 +1,2655 @@
+[
+ {
+  "file": "closet-yellow-pique-polo",
+  "name": "Yellow pique polo",
+  "category": "top",
+  "type": "polo",
+  "colors": [
+   "yellow"
+  ],
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 2,
+   "formality": 3
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-light-denim-shirt",
+  "name": "Light denim shirt",
+  "category": "top",
+  "type": "denim shirt",
+  "colors": [
+   "light blue"
+  ],
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "overshirt",
+   "needsUnder": true,
+   "knit": false,
+   "denim": true,
+   "warmth": 2,
+   "formality": 2
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-olive-flannel-shirt",
+  "name": "Olive flannel shirt",
+  "category": "top",
+  "type": "flannel shirt",
+  "colors": [
+   "olive"
+  ],
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "overshirt",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 3,
+   "formality": 2
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-oatmeal-waffle-long-sleeve-tee",
+  "name": "Oatmeal waffle long-sleeve tee",
+  "category": "top",
+  "type": "long sleeve tee",
+  "colors": [
+   "oatmeal"
+  ],
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": true,
+   "denim": false,
+   "warmth": 3,
+   "formality": 2
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-orange-crew-tee",
+  "name": "Orange crew tee",
+  "category": "top",
+  "type": "t-shirt",
+  "colors": [
+   "orange"
+  ],
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 1,
+   "formality": 1
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-white-crew-tee",
+  "name": "White crew tee",
+  "category": "top",
+  "type": "t-shirt",
+  "colors": [
+   "white"
+  ],
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 1,
+   "formality": 1
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-pale-blue-oversized-tee",
+  "name": "Pale blue oversized tee",
+  "category": "top",
+  "type": "t-shirt",
+  "colors": [
+   "sky"
+  ],
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 1,
+   "formality": 1
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-black-logo-tee",
+  "name": "Black logo tee",
+  "category": "top",
+  "type": "t-shirt",
+  "colors": [
+   "black"
+  ],
+  "pattern": "graphic",
+  "formality": 1,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 1,
+   "formality": 1
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-grey-half-zip-sweater",
+  "name": "Grey full-zip knit cardigan",
+  "category": "top",
+  "type": "zip cardigan",
+  "colors": [
+   "grey"
+  ],
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 3,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "mid",
+   "needsUnder": true,
+   "knit": true,
+   "denim": false,
+   "warmth": 3,
+   "formality": 2
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-grey-merino-crewneck",
+  "name": "Grey merino cardigan",
+  "category": "top",
+  "type": "cardigan",
+  "colors": [
+   "grey"
+  ],
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 3,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "mid",
+   "needsUnder": true,
+   "knit": true,
+   "denim": false,
+   "warmth": 3,
+   "formality": 3
+  },
+  "audience": "women's"
+ },
+ {
+  "file": "closet-pink-fluffy-v-neck-sweater",
+  "name": "Pink fluffy V-neck sweater",
+  "category": "top",
+  "type": "sweater",
+  "colors": [
+   "pink"
+  ],
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 3,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "unknown",
+  "read": {
+   "layer": "mid",
+   "needsUnder": false,
+   "knit": true,
+   "denim": false,
+   "warmth": 3,
+   "formality": 2
+  },
+  "audience": "women's"
+ },
+ {
+  "file": "closet-olive-sweatshirt",
+  "name": "Olive sweatshirt",
+  "category": "top",
+  "type": "sweatshirt",
+  "colors": [
+   "olive"
+  ],
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 3,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "mid",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 2,
+   "formality": 1
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-cream-fleece-jacket",
+  "name": "Cream fleece jacket",
+  "category": "outerwear",
+  "type": "fleece jacket",
+  "colors": [
+   "cream"
+  ],
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 4,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "outer",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 4,
+   "formality": 1
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-burgundy-puffer-jacket",
+  "name": "Burgundy puffer jacket",
+  "category": "outerwear",
+  "type": "puffer jacket",
+  "colors": [
+   "burgundy"
+  ],
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 5,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "outer",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 5,
+   "formality": 2
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-navy-coach-jacket",
+  "name": "Navy coach jacket",
+  "category": "outerwear",
+  "type": "coach jacket",
+  "colors": [
+   "navy"
+  ],
+  "pattern": "graphic",
+  "formality": 2,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "outer",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 3,
+   "formality": 2
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-denim-barn-jacket",
+  "name": "Denim barn jacket",
+  "category": "outerwear",
+  "type": "denim jacket",
+  "colors": [
+   "denim"
+  ],
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 3,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "outer",
+   "needsUnder": true,
+   "knit": false,
+   "denim": true,
+   "warmth": 3,
+   "formality": 2
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-beige-trench-coat",
+  "name": "Beige trench coat",
+  "category": "outerwear",
+  "type": "trench coat",
+  "colors": [
+   "beige"
+  ],
+  "pattern": "solid",
+  "formality": 4,
+  "warmth": 3,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "outer",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 3,
+   "formality": 4
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-olive-wool-coat",
+  "name": "Olive wool coat",
+  "category": "outerwear",
+  "type": "wool coat",
+  "colors": [
+   "olive"
+  ],
+  "pattern": "solid",
+  "formality": 4,
+  "warmth": 4,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "outer",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 4,
+   "formality": 4
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-black-wool-overcoat",
+  "name": "Black wool overcoat",
+  "category": "outerwear",
+  "type": "overcoat",
+  "colors": [
+   "black"
+  ],
+  "pattern": "solid",
+  "formality": 4,
+  "warmth": 5,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "outer",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 4,
+   "formality": 5
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-red-packable-rain-jacket",
+  "name": "Red packable rain jacket",
+  "category": "outerwear",
+  "type": "rain jacket",
+  "colors": [
+   "red"
+  ],
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "outer",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 2,
+   "formality": 2
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-grey-smart-trousers",
+  "name": "Grey smart trousers",
+  "category": "bottom",
+  "type": "trousers",
+  "colors": [
+   "grey"
+  ],
+  "pattern": "solid",
+  "formality": 4,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "32",
+  "fit": "good",
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-cream-smart-trousers",
+  "name": "Cream smart trousers",
+  "category": "bottom",
+  "type": "trousers",
+  "colors": [
+   "cream"
+  ],
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "32",
+  "fit": "good",
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-baggy-mid-wash-jeans",
+  "name": "Baggy mid wash jeans",
+  "category": "bottom",
+  "type": "jeans",
+  "colors": [
+   "blue"
+  ],
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "32",
+  "fit": "good",
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-camel-corduroy-pants",
+  "name": "Camel corduroy easy pants",
+  "category": "bottom",
+  "type": "corduroy pants",
+  "colors": [
+   "camel"
+  ],
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 3,
+  "brand": "Uniqlo",
+  "sizeLabel": "32",
+  "fit": "good",
+  "read": {
+   "layer": "bottom",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 3,
+   "formality": 1
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-black-pleated-culottes",
+  "name": "Black pleated culottes",
+  "category": "bottom",
+  "type": "culottes",
+  "colors": [
+   "black"
+  ],
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "32",
+  "fit": "unknown",
+  "audience": "women's"
+ },
+ {
+  "file": "closet-black-pleated-trousers",
+  "name": "Black pleated trousers",
+  "category": "bottom",
+  "type": "trousers",
+  "colors": [
+   "black"
+  ],
+  "pattern": "solid",
+  "formality": 4,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "32",
+  "fit": "good",
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-beige-easy-shorts",
+  "name": "Beige easy shorts",
+  "category": "bottom",
+  "type": "shorts",
+  "colors": [
+   "beige"
+  ],
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "32",
+  "fit": "good",
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-pink-easy-shorts",
+  "name": "Pink easy shorts",
+  "category": "bottom",
+  "type": "shorts",
+  "colors": [
+   "pink"
+  ],
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "32",
+  "fit": "good",
+  "audience": "women's"
+ },
+ {
+  "file": "closet-grey-sweat-shorts",
+  "name": "Grey sweat shorts",
+  "category": "bottom",
+  "type": "shorts",
+  "colors": [
+   "grey"
+  ],
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "32",
+  "fit": "good",
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-navy-knit-polo",
+  "name": "Navy knit polo",
+  "category": "top",
+  "type": "knit polo",
+  "colors": [
+   "navy"
+  ],
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "mid",
+   "needsUnder": false,
+   "knit": true,
+   "denim": false,
+   "warmth": 3,
+   "formality": 3
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-brown-plaid-shirt-jacket",
+  "name": "Brown plaid shirt jacket",
+  "category": "outerwear",
+  "type": "shirt jacket",
+  "colors": [
+   "brown"
+  ],
+  "pattern": "plaid",
+  "formality": 2,
+  "warmth": 3,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "overshirt",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 3,
+   "formality": 2
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-black-faux-leather-shirt-jacket",
+  "name": "Black faux leather shirt jacket",
+  "category": "outerwear",
+  "type": "leather jacket",
+  "colors": [
+   "black"
+  ],
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 3,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "outer",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 3,
+   "formality": 3
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-mustard-puffer-vest",
+  "name": "Mustard puffer vest",
+  "category": "outerwear",
+  "type": "puffer vest",
+  "colors": [
+   "mustard"
+  ],
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 3,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "vest",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 4,
+   "formality": 2
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-charcoal-midi-skirt",
+  "name": "Charcoal midi skirt",
+  "category": "bottom",
+  "type": "skirt",
+  "colors": [
+   "charcoal"
+  ],
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "32",
+  "fit": "good",
+  "audience": "women's"
+ },
+ {
+  "file": "closet-olive-shirt-dress",
+  "name": "Olive shirt dress",
+  "category": "dress",
+  "type": "shirt dress",
+  "colors": [
+   "olive"
+  ],
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "unknown",
+  "audience": "women's"
+ },
+ {
+  "file": "closet-grey-ribbed-tank",
+  "name": "Grey ribbed tank",
+  "category": "top",
+  "type": "tank top",
+  "colors": [
+   "grey"
+  ],
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 1,
+   "formality": 1
+  },
+  "audience": "women's"
+ },
+ {
+  "file": "closet-beige-slim-chinos",
+  "name": "Beige slim chinos",
+  "category": "bottom",
+  "type": "chinos",
+  "colors": [
+   "beige"
+  ],
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "32",
+  "fit": "good",
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-black-cargo-joggers",
+  "name": "Black cargo joggers",
+  "category": "bottom",
+  "type": "joggers",
+  "colors": [
+   "black"
+  ],
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "32",
+  "fit": "good",
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-brown-faux-fur-hooded-jacket",
+  "name": "Brown faux fur hooded jacket",
+  "category": "outerwear",
+  "type": "fur jacket",
+  "colors": [
+   "brown"
+  ],
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 4,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "outer",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 5,
+   "formality": 2
+  },
+  "audience": "women's"
+ },
+ {
+  "file": "closet-navy-fleece-zip-hoodie",
+  "name": "Navy fleece zip hoodie",
+  "category": "outerwear",
+  "type": "fleece hoodie",
+  "colors": [
+   "navy"
+  ],
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 4,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "outer",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 4,
+   "formality": 2
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-beige-harrington-jacket",
+  "name": "Beige Harrington jacket",
+  "category": "outerwear",
+  "type": "harrington jacket",
+  "colors": [
+   "beige"
+  ],
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "outer",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 3,
+   "formality": 3
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-brown-lace-up-boots",
+  "name": "Brown leather chelsea boots",
+  "category": "shoes",
+  "type": "chelsea boots",
+  "colors": [
+   "brown"
+  ],
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": null,
+  "brand": "Thursday Boots",
+  "sizeLabel": "10",
+  "fit": "good",
+  "audience": "men's"
+ },
+ {
+  "file": "closet-black-chelsea-boots",
+  "name": "Black suede lug-sole chelsea boots",
+  "category": "shoes",
+  "type": "chelsea boots",
+  "colors": [
+   "black"
+  ],
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": null,
+  "brand": "Thursday Boots",
+  "sizeLabel": "10",
+  "fit": "good",
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-black-penny-loafers",
+  "name": "Burgundy penny loafers",
+  "category": "shoes",
+  "type": "loafers",
+  "colors": [
+   "burgundy"
+  ],
+  "pattern": "solid",
+  "formality": 4,
+  "warmth": null,
+  "brand": "G.H. Bass",
+  "sizeLabel": "10",
+  "fit": "good",
+  "audience": "unisex"
+ },
+ {
+  "file": "closet-retro-sneakers",
+  "name": "White Cortez sneakers",
+  "category": "shoes",
+  "type": "sneakers",
+  "colors": [
+   "white",
+   "black"
+  ],
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": null,
+  "brand": "Nike",
+  "sizeLabel": "10",
+  "fit": "good",
+  "audience": "unisex"
+ },
+ {
+  "file": "demo-black-dress",
+  "name": "Black sleeveless midi dress",
+  "category": "dress",
+  "type": "dress",
+  "colors": [
+   "black"
+  ],
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "warmth": 1
+  },
+  "audience": "women's"
+ },
+ {
+  "file": "demo-breton",
+  "name": "Breton striped tee",
+  "category": "top",
+  "type": "long-sleeve tee",
+  "colors": [
+   "white",
+   "navy"
+  ],
+  "pattern": "striped",
+  "formality": 2,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 2,
+   "formality": 2
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "demo-grey-zip-hoodie",
+  "name": "Grey zip hoodie",
+  "category": "top",
+  "type": "zip hoodie",
+  "colors": [
+   "grey"
+  ],
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 3,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "mid",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 3,
+   "formality": 1
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "demo-light-jeans",
+  "name": "Light wash straight jeans",
+  "category": "bottom",
+  "type": "jeans",
+  "colors": [
+   "light blue"
+  ],
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "audience": "unisex"
+ },
+ {
+  "file": "demo-navy-bomber",
+  "name": "Charcoal bomber jacket",
+  "category": "outerwear",
+  "type": "bomber jacket",
+  "colors": [
+   "charcoal"
+  ],
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 4,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "outer",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 4,
+   "formality": 2
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "demo-navy-cable",
+  "name": "Navy cable sweater",
+  "category": "top",
+  "type": "sweater",
+  "colors": [
+   "navy"
+  ],
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 3,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "mid",
+   "needsUnder": false,
+   "knit": true,
+   "denim": false,
+   "warmth": 3,
+   "formality": 3
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "demo-navy-shorts",
+  "name": "Navy shorts",
+  "category": "bottom",
+  "type": "shorts",
+  "colors": [
+   "navy"
+  ],
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "audience": "unisex"
+ },
+ {
+  "file": "demo-navy-tee",
+  "name": "Navy crew tee",
+  "category": "top",
+  "type": "t-shirt",
+  "colors": [
+   "navy"
+  ],
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 1,
+   "formality": 1
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "demo-olive-chinos",
+  "name": "Olive slim chinos",
+  "category": "bottom",
+  "type": "chinos",
+  "colors": [
+   "olive"
+  ],
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "audience": "unisex"
+ },
+ {
+  "file": "demo-rust-overshirt",
+  "name": "Rust overshirt",
+  "category": "top",
+  "type": "overshirt",
+  "colors": [
+   "rust"
+  ],
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 3,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "overshirt",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 3,
+   "formality": 2
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "demo-white-oxford",
+  "name": "White oxford shirt",
+  "category": "top",
+  "type": "oxford shirt",
+  "colors": [
+   "white"
+  ],
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 2,
+   "formality": 3
+  },
+  "audience": "unisex"
+ },
+ {
+  "file": "demo-white-sneakers",
+  "name": "White court sneakers",
+  "category": "shoes",
+  "type": "sneakers",
+  "colors": [
+   "white",
+   "green"
+  ],
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "fit": "good",
+  "audience": "unisex"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-navy-suit-jacket",
+  "name": "Navy suit jacket",
+  "category": "outerwear",
+  "type": "suit jacket",
+  "colors": [
+   "navy"
+  ],
+  "formality": 5,
+  "warmth": 3,
+  "brand": "Politix",
+  "sizeLabel": "M",
+  "read": {
+   "layer": "tailored",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 3,
+   "formality": 5,
+   "style": [
+    "classic"
+   ]
+  },
+  "audience": "men's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-navy-suit-trousers",
+  "name": "Navy suit trousers",
+  "category": "bottom",
+  "type": "suit trousers",
+  "colors": [
+   "navy"
+  ],
+  "formality": 5,
+  "warmth": 2,
+  "brand": "Politix",
+  "sizeLabel": "32",
+  "read": {
+   "layer": "bottom",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 2,
+   "formality": 5,
+   "style": [
+    "classic"
+   ]
+  },
+  "audience": "men's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-grey-suit-jacket",
+  "name": "Grey suit jacket",
+  "category": "outerwear",
+  "type": "suit jacket",
+  "colors": [
+   "grey"
+  ],
+  "formality": 5,
+  "warmth": 3,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "read": {
+   "layer": "tailored",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 3,
+   "formality": 5,
+   "style": [
+    "classic"
+   ]
+  },
+  "audience": "men's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-grey-suit-trousers",
+  "name": "Grey suit trousers",
+  "category": "bottom",
+  "type": "suit trousers",
+  "colors": [
+   "grey"
+  ],
+  "formality": 5,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "32",
+  "read": {
+   "layer": "bottom",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 2,
+   "formality": 5,
+   "style": [
+    "classic"
+   ]
+  },
+  "audience": "men's"
+ },
+ {
+  "pattern": "houndstooth",
+  "fit": "good",
+  "file": "closet-brown-check-sport-coat",
+  "name": "Brown houndstooth wool sport coat",
+  "category": "outerwear",
+  "type": "sport coat",
+  "colors": [
+   "brown",
+   "olive"
+  ],
+  "formality": 4,
+  "warmth": 3,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "read": {
+   "layer": "tailored",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 3,
+   "formality": 4,
+   "style": [
+    "classic"
+   ]
+  },
+  "audience": "unisex"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-black-jersey-blazer",
+  "name": "Black jersey tailored blazer",
+  "category": "outerwear",
+  "type": "blazer",
+  "colors": [
+   "black"
+  ],
+  "formality": 4,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "S",
+  "read": {
+   "layer": "tailored",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 2,
+   "formality": 4,
+   "style": [
+    "classic",
+    "minimal"
+   ]
+  },
+  "audience": "unisex"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-black-wide-trousers",
+  "name": "Black smart wide-leg trousers",
+  "category": "bottom",
+  "type": "wide trousers",
+  "colors": [
+   "black"
+  ],
+  "formality": 4,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "S",
+  "read": {
+   "layer": "bottom",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 2,
+   "formality": 4,
+   "style": [
+    "classic",
+    "minimal"
+   ]
+  },
+  "audience": "women's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-white-dress-shirt",
+  "name": "White dress shirt",
+  "category": "top",
+  "type": "dress shirt",
+  "colors": [
+   "white"
+  ],
+  "formality": 4,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 1,
+   "formality": 4,
+   "style": [
+    "classic"
+   ]
+  },
+  "audience": "men's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-light-blue-dress-shirt",
+  "name": "Light blue dress shirt",
+  "category": "top",
+  "type": "dress shirt",
+  "colors": [
+   "light blue"
+  ],
+  "formality": 4,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 1,
+   "formality": 4,
+   "style": [
+    "classic"
+   ]
+  },
+  "audience": "men's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-white-rayon-blouse",
+  "name": "White rayon blouse",
+  "category": "top",
+  "type": "blouse",
+  "colors": [
+   "white"
+  ],
+  "formality": 4,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "S",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 1,
+   "formality": 4,
+   "style": [
+    "classic",
+    "minimal"
+   ]
+  },
+  "audience": "women's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-black-turtleneck",
+  "name": "Black fine-knit turtleneck",
+  "category": "top",
+  "type": "turtleneck",
+  "colors": [
+   "black"
+  ],
+  "formality": 4,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": true,
+   "denim": false,
+   "warmth": 2,
+   "formality": 4,
+   "style": [
+    "minimal"
+   ]
+  },
+  "audience": "men's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-cream-cashmere-turtleneck",
+  "name": "Cream cashmere turtleneck sweater",
+  "category": "top",
+  "type": "turtleneck sweater",
+  "colors": [
+   "cream"
+  ],
+  "formality": 4,
+  "warmth": 3,
+  "brand": "Uniqlo",
+  "sizeLabel": "S",
+  "read": {
+   "layer": "mid",
+   "needsUnder": false,
+   "knit": true,
+   "denim": false,
+   "warmth": 3,
+   "formality": 4,
+   "style": [
+    "minimal",
+    "classic"
+   ]
+  },
+  "audience": "women's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-charcoal-merino-sweater",
+  "name": "Charcoal merino crewneck sweater",
+  "category": "top",
+  "type": "crewneck sweater",
+  "colors": [
+   "charcoal"
+  ],
+  "formality": 3,
+  "warmth": 3,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "read": {
+   "layer": "mid",
+   "needsUnder": false,
+   "knit": true,
+   "denim": false,
+   "warmth": 3,
+   "formality": 3,
+   "style": [
+    "classic",
+    "minimal"
+   ]
+  },
+  "audience": "men's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-black-puffer-jacket",
+  "name": "Black puffer jacket",
+  "category": "outerwear",
+  "type": "puffer jacket",
+  "colors": [
+   "black"
+  ],
+  "formality": 1,
+  "warmth": 5,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "read": {
+   "layer": "outer",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 5,
+   "formality": 2,
+   "style": [
+    "street",
+    "outdoor"
+   ]
+  },
+  "audience": "men's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-navy-down-parka",
+  "name": "Navy hooded puffer parka",
+  "category": "outerwear",
+  "type": "puffer parka",
+  "colors": [
+   "navy"
+  ],
+  "formality": 1,
+  "warmth": 5,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "read": {
+   "layer": "outer",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 5,
+   "formality": 2,
+   "style": [
+    "outdoor",
+    "street"
+   ]
+  },
+  "audience": "men's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-grey-balmacaan-coat",
+  "name": "Grey wool balmacaan overcoat",
+  "category": "outerwear",
+  "type": "overcoat",
+  "colors": [
+   "grey"
+  ],
+  "formality": 4,
+  "warmth": 4,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "read": {
+   "layer": "outer",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 4,
+   "formality": 4,
+   "style": [
+    "classic"
+   ]
+  },
+  "audience": "men's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-brown-long-coat",
+  "name": "Dark brown long wool coat",
+  "category": "outerwear",
+  "type": "long coat",
+  "colors": [
+   "brown"
+  ],
+  "formality": 4,
+  "warmth": 4,
+  "brand": "Uniqlo",
+  "sizeLabel": "S",
+  "read": {
+   "layer": "outer",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 4,
+   "formality": 4,
+   "style": [
+    "classic",
+    "minimal"
+   ]
+  },
+  "audience": "women's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-navy-rain-parka",
+  "name": "Navy hooded rain parka",
+  "category": "outerwear",
+  "type": "rain parka",
+  "colors": [
+   "navy"
+  ],
+  "formality": 2,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "read": {
+   "layer": "outer",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 2,
+   "formality": 2,
+   "style": [
+    "outdoor",
+    "minimal"
+   ]
+  },
+  "audience": "unisex"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-black-leather-belt",
+  "name": "Black leather belt",
+  "category": "accessory",
+  "type": "belt",
+  "colors": [
+   "black"
+  ],
+  "formality": 4,
+  "warmth": null,
+  "brand": "Uniqlo",
+  "sizeLabel": "32",
+  "audience": "unisex"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-brown-leather-belt",
+  "name": "Dark brown leather belt",
+  "category": "accessory",
+  "type": "belt",
+  "colors": [
+   "brown"
+  ],
+  "formality": 3,
+  "warmth": null,
+  "brand": "Uniqlo",
+  "sizeLabel": "32",
+  "audience": "unisex"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-grey-cashmere-scarf",
+  "name": "Grey cashmere scarf",
+  "category": "accessory",
+  "type": "scarf",
+  "colors": [
+   "grey"
+  ],
+  "formality": 3,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "OS",
+  "audience": "unisex"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-navy-grenadine-tie",
+  "name": "Navy silk grenadine tie",
+  "category": "accessory",
+  "type": "tie",
+  "colors": [
+   "navy"
+  ],
+  "formality": 5,
+  "warmth": null,
+  "brand": "Drake's",
+  "sizeLabel": "OS",
+  "audience": "men's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-wine-grenadine-tie",
+  "name": "Burgundy silk grenadine tie",
+  "category": "accessory",
+  "type": "tie",
+  "colors": [
+   "burgundy"
+  ],
+  "formality": 5,
+  "warmth": null,
+  "brand": "Drake's",
+  "sizeLabel": "OS",
+  "audience": "men's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-black-grenadine-tie",
+  "name": "Black silk grenadine tie",
+  "category": "accessory",
+  "type": "tie",
+  "colors": [
+   "black"
+  ],
+  "formality": 5,
+  "warmth": null,
+  "brand": "Drake's",
+  "sizeLabel": "OS",
+  "audience": "men's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-black-cap-toe-oxfords",
+  "name": "Black cap-toe oxford shoes",
+  "category": "shoes",
+  "type": "oxford dress shoes",
+  "colors": [
+   "black"
+  ],
+  "formality": 5,
+  "warmth": null,
+  "brand": "Thursday Boots",
+  "sizeLabel": "10",
+  "audience": "men's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-dark-brown-derbies",
+  "name": "Dark brown leather derby shoes",
+  "category": "shoes",
+  "type": "derby shoes",
+  "colors": [
+   "brown"
+  ],
+  "formality": 4,
+  "warmth": null,
+  "brand": "Thursday Boots",
+  "sizeLabel": "10",
+  "audience": "men's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-brown-tassel-loafers",
+  "name": "Brown leather tassel loafers",
+  "category": "shoes",
+  "type": "tassel loafers",
+  "colors": [
+   "brown"
+  ],
+  "formality": 4,
+  "warmth": null,
+  "brand": "G.H. Bass",
+  "sizeLabel": "10",
+  "audience": "men's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-black-pumps",
+  "name": "Black leather pumps",
+  "category": "shoes",
+  "type": "pumps",
+  "colors": [
+   "black"
+  ],
+  "formality": 5,
+  "warmth": null,
+  "brand": "Sarah Flint",
+  "sizeLabel": "8",
+  "audience": "women's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-black-heeled-ankle-boots",
+  "name": "Black leather lug-sole chelsea boots (women's)",
+  "category": "shoes",
+  "type": "chelsea boots",
+  "colors": [
+   "black"
+  ],
+  "formality": 2,
+  "warmth": null,
+  "brand": "Thursday Boots",
+  "sizeLabel": "8",
+  "audience": "women's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-steel-chronograph-watch",
+  "name": "Silver steel bracelet watch",
+  "category": "accessory",
+  "type": "watch",
+  "colors": [
+   "silver"
+  ],
+  "formality": 4,
+  "warmth": null,
+  "brand": "Timex",
+  "sizeLabel": "OS",
+  "audience": "unisex"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-black-strap-watch",
+  "name": "Black leather strap watch",
+  "category": "accessory",
+  "type": "watch",
+  "colors": [
+   "black",
+   "silver"
+  ],
+  "formality": 4,
+  "warmth": null,
+  "brand": "Timex",
+  "sizeLabel": "OS",
+  "audience": "unisex"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-silver-rope-chain",
+  "name": "Silver rope chain necklace",
+  "category": "accessory",
+  "type": "necklace",
+  "colors": [
+   "silver"
+  ],
+  "formality": 2,
+  "warmth": null,
+  "brand": "Craftd",
+  "sizeLabel": "OS",
+  "audience": "unisex"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-gold-pendant-necklace",
+  "name": "Gold pendant necklace",
+  "category": "accessory",
+  "type": "necklace",
+  "colors": [
+   "gold"
+  ],
+  "formality": 3,
+  "warmth": null,
+  "brand": "Craftd",
+  "sizeLabel": "OS",
+  "audience": "unisex"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-silver-signet-ring",
+  "name": "Silver signet ring",
+  "category": "accessory",
+  "type": "ring",
+  "colors": [
+   "silver"
+  ],
+  "formality": 3,
+  "warmth": null,
+  "brand": "Craftd",
+  "sizeLabel": "9",
+  "audience": "unisex"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-gold-band-ring",
+  "name": "Gold band ring",
+  "category": "accessory",
+  "type": "ring",
+  "colors": [
+   "gold"
+  ],
+  "formality": 3,
+  "warmth": null,
+  "brand": "Craftd",
+  "sizeLabel": "7",
+  "audience": "unisex"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-black-leather-tote",
+  "name": "Black leather tote bag",
+  "category": "accessory",
+  "type": "tote bag",
+  "colors": [
+   "black"
+  ],
+  "formality": 3,
+  "warmth": null,
+  "brand": "Cuyana",
+  "sizeLabel": "OS",
+  "audience": "unisex"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-fresh-fig-fragrance",
+  "name": "Fresh green citrus fragrance",
+  "category": "fragrance",
+  "type": "eau de parfum",
+  "colors": [],
+  "formality": null,
+  "warmth": null,
+  "brand": "D.S. & Durga",
+  "sizeLabel": "50ml",
+  "notes": "Fresh: green fig and citrus, for daytime and warm weather",
+  "audience": "unisex"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-woody-fragrance",
+  "name": "Woody aromatic fragrance",
+  "category": "fragrance",
+  "type": "eau de parfum",
+  "colors": [],
+  "formality": null,
+  "warmth": null,
+  "brand": "D.S. & Durga",
+  "sizeLabel": "50ml",
+  "notes": "Woody: dry woods and spice, for the office and cool days",
+  "audience": "unisex"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-amber-fragrance",
+  "name": "Warm amber fragrance",
+  "category": "fragrance",
+  "type": "eau de parfum",
+  "colors": [],
+  "formality": null,
+  "warmth": null,
+  "brand": "D.S. & Durga",
+  "sizeLabel": "50ml",
+  "notes": "Warm: amber and resin, for evenings and cold weather",
+  "audience": "unisex"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-white-navy-running-shoes",
+  "name": "White and navy running shoes",
+  "category": "shoes",
+  "type": "running shoes",
+  "colors": [
+   "white",
+   "navy"
+  ],
+  "formality": 1,
+  "warmth": null,
+  "brand": "Allbirds",
+  "sizeLabel": "8",
+  "audience": "women's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-black-running-tee",
+  "name": "Black dry running tee",
+  "category": "top",
+  "type": "running t-shirt",
+  "colors": [
+   "black"
+  ],
+  "formality": 1,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "audience": "men's",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 1,
+   "formality": 1,
+   "style": [
+    "sport"
+   ]
+  }
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-grey-running-shorts",
+  "name": "Dark grey running shorts",
+  "category": "bottom",
+  "type": "running shorts",
+  "colors": [
+   "charcoal"
+  ],
+  "formality": 1,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "audience": "unisex",
+  "read": {
+   "layer": "bottom",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 1,
+   "formality": 1,
+   "style": [
+    "sport"
+   ]
+  }
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-black-active-joggers",
+  "name": "Black active joggers",
+  "category": "bottom",
+  "type": "track joggers",
+  "colors": [
+   "black"
+  ],
+  "formality": 1,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "audience": "unisex",
+  "read": {
+   "layer": "bottom",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 2,
+   "formality": 1,
+   "style": [
+    "sport",
+    "street"
+   ]
+  }
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-navy-windbreaker",
+  "name": "Navy packable running windbreaker",
+  "category": "outerwear",
+  "type": "windbreaker",
+  "colors": [
+   "navy"
+  ],
+  "formality": 1,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "audience": "men's",
+  "read": {
+   "layer": "outer",
+   "needsUnder": true,
+   "knit": false,
+   "denim": false,
+   "warmth": 2,
+   "formality": 1,
+   "style": [
+    "sport",
+    "outdoor"
+   ]
+  }
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-black-leggings",
+  "name": "Black active leggings",
+  "category": "bottom",
+  "type": "leggings",
+  "colors": [
+   "black"
+  ],
+  "formality": 1,
+  "warmth": 2,
+  "brand": "Uniqlo",
+  "sizeLabel": "S",
+  "audience": "women's",
+  "read": {
+   "layer": "bottom",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 2,
+   "formality": 1,
+   "style": [
+    "sport"
+   ]
+  }
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-black-sports-bra",
+  "name": "Black sports bra",
+  "category": "top",
+  "type": "sports bra",
+  "colors": [
+   "black"
+  ],
+  "formality": 1,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "S",
+  "audience": "women's",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 1,
+   "formality": 1,
+   "style": [
+    "sport"
+   ]
+  }
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-beige-baseball-cap",
+  "name": "Beige twill baseball cap",
+  "category": "accessory",
+  "type": "baseball cap",
+  "colors": [
+   "beige"
+  ],
+  "formality": 1,
+  "warmth": null,
+  "brand": "Uniqlo",
+  "sizeLabel": "OS",
+  "audience": "unisex"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-white-canvas-sneakers",
+  "name": "White canvas sneakers",
+  "category": "shoes",
+  "type": "canvas sneakers",
+  "colors": [
+   "white"
+  ],
+  "formality": 1,
+  "warmth": null,
+  "brand": "Allbirds",
+  "sizeLabel": "8",
+  "audience": "women's"
+ },
+ {
+  "pattern": "graphic",
+  "fit": "good",
+  "file": "closet-white-graphic-tee",
+  "name": "White graphic tee",
+  "category": "top",
+  "type": "graphic t-shirt",
+  "colors": [
+   "white",
+   "black"
+  ],
+  "formality": 1,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "M",
+  "audience": "unisex",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 1,
+   "formality": 1,
+   "style": [
+    "street"
+   ]
+  }
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-charcoal-running-shoes",
+  "name": "Charcoal running shoes",
+  "category": "shoes",
+  "type": "running shoes",
+  "colors": [
+   "charcoal"
+  ],
+  "formality": 1,
+  "warmth": null,
+  "brand": "Allbirds",
+  "sizeLabel": "10",
+  "audience": "men's"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-light-blue-active-tee",
+  "name": "Light blue active tee",
+  "category": "top",
+  "type": "training t-shirt",
+  "colors": [
+   "light blue"
+  ],
+  "formality": 1,
+  "warmth": 1,
+  "brand": "Uniqlo",
+  "sizeLabel": "S",
+  "audience": "women's",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 1,
+   "formality": 1,
+   "style": [
+    "sport"
+   ]
+  }
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-black-pullover-hoodie",
+  "name": "Black pullover hoodie",
+  "category": "top",
+  "type": "pullover hoodie",
+  "colors": [
+   "black"
+  ],
+  "formality": 1,
+  "warmth": 3,
+  "audience": "unisex",
+  "read": {
+   "layer": "mid",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 3,
+   "formality": 1,
+   "style": [
+    "street",
+    "sport"
+   ]
+  },
+  "brand": "Uniqlo",
+  "sizeLabel": "M"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-grey-pullover-hoodie",
+  "name": "Heather grey pullover hoodie",
+  "category": "top",
+  "type": "pullover hoodie",
+  "colors": [
+   "grey"
+  ],
+  "formality": 1,
+  "warmth": 3,
+  "audience": "unisex",
+  "read": {
+   "layer": "mid",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 3,
+   "formality": 1,
+   "style": [
+    "street",
+    "sport"
+   ]
+  },
+  "brand": "Uniqlo",
+  "sizeLabel": "M"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-navy-crew-sweatshirt",
+  "name": "Navy crewneck sweatshirt",
+  "category": "top",
+  "type": "crewneck sweatshirt",
+  "colors": [
+   "navy"
+  ],
+  "formality": 1,
+  "warmth": 3,
+  "audience": "unisex",
+  "read": {
+   "layer": "mid",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 3,
+   "formality": 1,
+   "style": [
+    "street",
+    "preppy"
+   ]
+  },
+  "brand": "Uniqlo",
+  "sizeLabel": "M"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-grey-crew-sweatshirt",
+  "name": "Grey crewneck sweatshirt",
+  "category": "top",
+  "type": "crewneck sweatshirt",
+  "colors": [
+   "grey"
+  ],
+  "formality": 1,
+  "warmth": 3,
+  "audience": "unisex",
+  "read": {
+   "layer": "mid",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 3,
+   "formality": 1,
+   "style": [
+    "street",
+    "preppy"
+   ]
+  },
+  "brand": "Uniqlo",
+  "sizeLabel": "M"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-grey-sweatpants",
+  "name": "Grey sweatpants",
+  "category": "bottom",
+  "type": "sweatpants",
+  "colors": [
+   "grey"
+  ],
+  "formality": 1,
+  "warmth": 2,
+  "audience": "unisex",
+  "read": {
+   "layer": "bottom",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 2,
+   "formality": 1,
+   "style": [
+    "sport",
+    "street"
+   ]
+  },
+  "brand": "Uniqlo",
+  "sizeLabel": "M"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-navy-sweatpants",
+  "name": "Navy sweatpants",
+  "category": "bottom",
+  "type": "sweatpants",
+  "colors": [
+   "navy"
+  ],
+  "formality": 1,
+  "warmth": 2,
+  "audience": "unisex",
+  "read": {
+   "layer": "bottom",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 2,
+   "formality": 1,
+   "style": [
+    "sport",
+    "street"
+   ]
+  },
+  "brand": "Uniqlo",
+  "sizeLabel": "M"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-heather-grey-tee",
+  "name": "Heather grey crew tee",
+  "category": "top",
+  "type": "t-shirt",
+  "colors": [
+   "grey"
+  ],
+  "formality": 1,
+  "warmth": 1,
+  "audience": "unisex",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 1,
+   "formality": 1,
+   "style": [
+    "street"
+   ]
+  },
+  "brand": "Uniqlo",
+  "sizeLabel": "M"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-cream-tee",
+  "name": "Cream crew tee",
+  "category": "top",
+  "type": "t-shirt",
+  "colors": [
+   "cream"
+  ],
+  "formality": 1,
+  "warmth": 1,
+  "audience": "unisex",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 1,
+   "formality": 1,
+   "style": [
+    "street"
+   ]
+  },
+  "brand": "Uniqlo",
+  "sizeLabel": "M"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-grey-ribbed-hooded-top",
+  "name": "Grey ribbed hooded top",
+  "category": "top",
+  "type": "hooded top",
+  "colors": [
+   "grey"
+  ],
+  "formality": 1,
+  "warmth": 2,
+  "audience": "women's",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 2,
+   "formality": 1,
+   "style": [
+    "street",
+    "soft"
+   ]
+  },
+  "brand": "Uniqlo",
+  "sizeLabel": "M"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-grey-wide-sweatpants",
+  "name": "Grey wide-leg sweatpants",
+  "category": "bottom",
+  "type": "wide sweatpants",
+  "colors": [
+   "grey"
+  ],
+  "formality": 1,
+  "warmth": 2,
+  "audience": "women's",
+  "read": {
+   "layer": "bottom",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 2,
+   "formality": 1,
+   "style": [
+    "sport",
+    "street"
+   ]
+  },
+  "brand": "Uniqlo",
+  "sizeLabel": "M"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-beige-oversized-sweatshirt",
+  "name": "Beige oversized sweatshirt",
+  "category": "top",
+  "type": "oversized sweatshirt",
+  "colors": [
+   "beige"
+  ],
+  "formality": 1,
+  "warmth": 3,
+  "audience": "unisex",
+  "read": {
+   "layer": "mid",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 3,
+   "formality": 1,
+   "style": [
+    "street",
+    "soft"
+   ]
+  },
+  "brand": "Uniqlo",
+  "sizeLabel": "M"
+ },
+ {
+  "pattern": "solid",
+  "fit": "good",
+  "file": "closet-white-fitted-tee",
+  "name": "White fitted crew tee",
+  "category": "top",
+  "type": "t-shirt",
+  "colors": [
+   "white"
+  ],
+  "formality": 1,
+  "warmth": 1,
+  "audience": "women's",
+  "read": {
+   "layer": "base",
+   "needsUnder": false,
+   "knit": false,
+   "denim": false,
+   "warmth": 1,
+   "formality": 1,
+   "style": [
+    "minimal"
+   ]
+  },
+  "brand": "Uniqlo",
+  "sizeLabel": "M"
+ }
+]

@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://seamless-api.onrender.com/api/:path*" },
+    { "source": "/env.js", "destination": "https://seamless-api.onrender.com/seam/env.js" }
+  ]
+}
