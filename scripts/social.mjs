@@ -7,12 +7,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileStore } from './store.mjs';
+import { createLimiter } from './limits.mjs';
 
 const USER_RE = /^[a-z0-9_.]{2,30}$/;
 const MAX_BODY = 40 * 1024 * 1024;
 const MAX_PIECES = 300, MAX_OUTFITS = 100;
 
-export function createSocial(root, store = fileStore(process.env.SEAMLESS_DATA ? path.resolve(process.env.SEAMLESS_DATA) : path.join(root, '.seamless-data')), { userOf = async () => null } = {}) {
+// requireAccount: on the hosted server (sign-in set up), a new profile needs a signed-in account, so a script can't
+// fill the store or claim names. A profile made earlier with its secret token can still be updated with that token.
+export function createSocial(root, store = fileStore(process.env.SEAMLESS_DATA ? path.resolve(process.env.SEAMLESS_DATA) : path.join(root, '.seamless-data')), { userOf = async () => null, requireAccount = () => false, now = () => Date.now() } = {}) {
+  const limits = createLimiter({ now });
   const db = store.getDoc('profiles') || { profiles: {} };
   db.profiles ||= {};
   const save = () => store.putDoc('profiles', db);
@@ -83,6 +87,10 @@ export function createSocial(root, store = fileStore(process.env.SEAMLESS_DATA ?
         const me = await userOf(req).catch(() => null);
         const owns = existing && ((existing.ownerId && me && existing.ownerId === me.id) || (body.token && existing.tokenHash === hash(body.token)));
         if (existing && !owns) return send(res, 403, { error: 'That username is taken on this server.' }), true;
+        if (!existing && requireAccount() && !me) return send(res, 401, { error: 'Sign in to publish a profile.' }), true;
+        // publishing re-uploads every photo: 20 an hour per owner is plenty for edits and stops a write loop
+        const pub = limits.hit(`publish:${me?.id || existing?.tokenHash || u}`, 20, 3600000);
+        if (!pub.ok) return send(res, 429, { error: 'Too many publishes this hour. Try again later.' }), true;
         if (req.method === 'DELETE') {
           if (existing) { (existing.pieces || []).forEach((x) => { const f = /\/api\/img\/([^?]+)/.exec(x.image || ''); if (f) store.delBlob(f[1]).catch(() => {}); }); delete db.profiles[u]; save(); }
           return send(res, 200, { ok: true }), true;

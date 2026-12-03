@@ -32,6 +32,7 @@
 !/scripts/gemini-relay.mjs
 !/scripts/account.mjs
 !/scripts/daily-hub.mjs
+!/scripts/limits.mjs
 !/shared/
 /shared/*
 !/shared/gemini.js

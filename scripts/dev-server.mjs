@@ -15,6 +15,7 @@ import { createGeminiRelay } from './gemini-relay.mjs';
 import { openStore } from './store.mjs';
 import { createAccounts } from './account.mjs';
 import { createDailyHub } from './daily-hub.mjs';
+import { createLimiter, tooMany } from './limits.mjs';
 
 const root = path.resolve(process.argv[2] || '.');
 const port = +(process.env.PORT || 5173);
@@ -31,7 +32,6 @@ const links = createLinkCheck(); // Seamless: checks the shop links the AI finds
 const tryon = createTryOn({ token: () => appEnv(root, 'seam').HF_TOKEN || '', cf: () => { const e = appEnv(root, 'seam'); return { account: e.CF_ACCOUNT_ID, token: e.CF_API_TOKEN }; } }); // Seamless: try-on through one server token (optional; the page calls the Spaces itself)
 // Seamless Daily: the agent that wakes on its own, and the Google Calendar it reads (private state stays in dataDir)
 // hosted mode: visitors without their own key use the server's (GEMINI_RELAY_PER_HOUR caps each visitor, default 120)
-const relay = createGeminiRelay({ key: () => appEnv(root, 'seam').GEMINI_API_KEY || '', perHour: +(process.env.GEMINI_RELAY_PER_HOUR || 120) });
 const dataDir = process.env.SEAMLESS_DATA ? path.resolve(process.env.SEAMLESS_DATA) : path.join(root, '.seamless-data');
 // Postgres when DATABASE_URL is set (hosted), else files in dataDir
 const dbEnv = appEnv(root, 'seam');
@@ -39,7 +39,9 @@ const store = await openStore({ url: dbEnv.DATABASE_URL, unpooledUrl: dbEnv.DATA
 console.log(`Data: ${store.kind === 'postgres' ? 'Postgres (DATABASE_URL)' : dataDir}`);
 // accounts: sign-in through Neon Auth (NEON_AUTH_BASE_URL), each closet synced encrypted (SEAMLESS_DATA_KEY)
 const accounts = createAccounts({ store, baseUrl: () => appEnv(root, 'seam').NEON_AUTH_BASE_URL || '', dataKey: () => appEnv(root, 'seam').SEAMLESS_DATA_KEY || '' });
-const social = createSocial(root, store, { userOf: accounts.userOf }); // Seamless People: shared profiles for this demo server
+// signed in: GEMINI_RELAY_PER_HOUR per account (default 120); signed out: GEMINI_RELAY_ANON_PER_HOUR shared (default 60)
+const relay = createGeminiRelay({ key: () => appEnv(root, 'seam').GEMINI_API_KEY || '', userOf: accounts.userOf, perHour: +(process.env.GEMINI_RELAY_PER_HOUR || 120), anonPerHour: +(process.env.GEMINI_RELAY_ANON_PER_HOUR || 60) });
+const social = createSocial(root, store, { userOf: accounts.userOf, requireAccount: () => hosted && accounts.enabled() }); // Seamless People: shared profiles for this demo server
 const gcal = createGcal({ dataDir, store, env: () => appEnv(root, 'seam') });
 // Daily: one planner per signed-in account when accounts are on; without them (local, no Neon Auth) one for this machine
 const perAccount = accounts.enabled();
@@ -49,10 +51,25 @@ console.log(`Daily: ${perAccount ? 'one per account' : 'one for this machine'}`)
 
 // the page must be opened by a local name: a DNS-rebinding page arrives from 127.0.0.1 too, but under its own Host
 const localName = (h) => /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(h || '');
-const allowedApi = (req) => localName(req.headers.host) || (hosted && (!req.headers.origin || origins.includes(req.headers.origin)));
+// hosted: the Host header is the caller's to set, so only the Origin counts (a browser can't fake it); a request with
+// no Origin isn't from another site's page (curl, the phone app) and still meets the limits behind it
+const allowedApi = (req) => (hosted ? !req.headers.origin || origins.includes(req.headers.origin) : localName(req.headers.host));
 const fail = (res) => (e) => { console.error(e); if (!res.headersSent) res.writeHead(500); res.end(); };
+// try-on spends the server's Cloudflare / Hugging Face allowance: hosted, only for a signed-in account, 10 looks an hour
+const tryonLimits = createLimiter();
+// Sent with every response. The pages are served by Vercel when hosted (seam/vercel.json sets the same headers there).
+// frame-ancestors / X-Frame-Options: no other site can show Seamless in a frame and trick clicks on it.
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Content-Security-Policy': "frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(self), microphone=(self), geolocation=(self), payment=()',
+  ...(hosted ? { 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains' } : {}),
+};
 
 http.createServer((req, res) => {
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.setHeader(k, v);
   let url;
   try { url = decodeURIComponent(req.url.split('?')[0]); } catch { res.writeHead(400); return res.end('Bad URL'); }
   if (url === '/__reload' && !hosted) {
@@ -62,11 +79,29 @@ http.createServer((req, res) => {
     return;
   }
   if (url.startsWith('/api/') && !allowedApi(req)) { res.writeHead(403); return res.end(); }
-  if (['/api/links', '/api/resale', '/api/stores', '/api/photos', '/api/sizeguide', '/api/sizechart', '/api/brandsite', '/api/sitemap'].includes(url)) { Promise.resolve(links(req, res, url)).catch(fail(res)); return; }
+  if (['/api/links', '/api/resale', '/api/stores', '/api/photos', '/api/sizeguide', '/api/sizechart', '/api/brandsite', '/api/sitemap'].includes(url)) {
+    // the link checker fetches pages on the caller's behalf: on this machine only. Hosted, every request reaches this
+    // process from Render's proxy on 127.0.0.1, so its own "this computer" check can't tell; refuse it here instead.
+    if (hosted) { res.writeHead(403, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ error: 'Link checks run only on the local app.' })); }
+    Promise.resolve(links(req, res, url)).catch(fail(res)); return;
+  }
   if (hosted && url.startsWith('/api/gemini/')) { Promise.resolve(relay(req, res, url)).catch(fail(res)); return; }
   if (url.startsWith('/api/auth/') || url === '/api/me' || url.startsWith('/api/me/')) { Promise.resolve(accounts.handle(req, res, url)).catch(fail(res)); return; }
-  if (url.startsWith('/api/tryon/')) { Promise.resolve(tryon.handle(req, res, url)).catch(fail(res)); return; }
-  if (url.startsWith('/api/gcal/')) { Promise.resolve(gcal.handle(req, res, url)).catch(fail(res)); return; }
+  if (url.startsWith('/api/tryon/')) {
+    if (!hosted) { Promise.resolve(tryon.handle(req, res, url)).catch(fail(res)); return; }
+    accounts.userOf(req).then((user) => {
+      if (!user) { res.writeHead(401, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ error: 'Sign in to try looks on.' })); }
+      const slot = tryonLimits.hit(user.id, 10, 3600000);
+      if (!slot.ok) return tooMany(res, slot.retryAfter, 'Ten try-ons an hour. Try again later.');
+      return tryon.handle(req, res, url);
+    }).catch(fail(res));
+    return;
+  }
+  // one Google Calendar for this machine: local only (hosted accounts plan without a calendar, scripts/daily-hub.mjs)
+  if (url.startsWith('/api/gcal/')) {
+    if (hosted || !['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress)) { res.writeHead(404); return res.end(); }
+    Promise.resolve(gcal.handle(req, res, url)).catch(fail(res)); return;
+  }
   if (url === '/api/daily' || url.startsWith('/api/daily/')) {
     if (!hub) { Promise.resolve(daily.handle(req, res, url)).catch(fail(res)); return; }
     accounts.userOf(req).then((user) => {
@@ -84,8 +119,10 @@ http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' });
     return res.end(browserEnvScript(appEnv(root, envMatch[1]), { includeSecrets: local, relay: hosted }));
   }
+  // hosted, Vercel serves the site: this server answers only /api and env.js, never its own files (code, node_modules)
+  if (hosted) { res.writeHead(404); return res.end('Not found'); }
   let p = path.join(root, url);
-  if (!p.startsWith(root)) { res.writeHead(403); return res.end(); }
+  if (p !== root && !p.startsWith(root + path.sep)) { res.writeHead(403); return res.end(); }
   if (fs.existsSync(p) && fs.statSync(p).isDirectory()) {
     if (!url.endsWith('/')) { res.writeHead(302, { Location: url + '/' }); return res.end(); }
     p = path.join(p, 'index.html');

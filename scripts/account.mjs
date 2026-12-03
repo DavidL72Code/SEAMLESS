@@ -9,9 +9,23 @@
 // another account or slot. A leaked database or backup is unreadable without the master key; losing the key loses the
 // synced data (each device keeps its own copy).
 import crypto from 'node:crypto';
+import { createLimiter, tooMany } from './limits.mjs';
 
 export const SESSION_COOKIE = '__Secure-neon-auth.session_token';
-const PROXIED = new Set(['sign-up/email', 'sign-in/email', 'sign-out', 'get-session', 'change-password']);
+// verify-email and the email-otp routes are the "Verify email at signup" flow (a code by email; Neon Console → Auth)
+const PROXIED = new Set(['sign-up/email', 'sign-in/email', 'sign-out', 'get-session', 'change-password',
+  'send-verification-email', 'verify-email', 'email-otp/send-verification-otp', 'email-otp/verify-email']);
+// Every request reaches Neon Auth from this server's address, so Neon can't tell callers apart: these limits run here,
+// keyed by the email being tried (a password or code guessed for one account) and by one shared bucket per route
+// (many accounts made at once). [route, per email, shared, window]
+const LIMITS = {
+  'sign-in/email': [10, 300, 15 * 60000],
+  'sign-up/email': [3, 30, 60 * 60000],
+  'send-verification-email': [3, 100, 60 * 60000],
+  'email-otp/send-verification-otp': [3, 100, 60 * 60000],
+  'email-otp/verify-email': [10, 300, 15 * 60000],
+  'change-password': [5, 100, 15 * 60000],
+};
 const MAX_SNAPSHOT = 8 * 1024 * 1024, MAX_MEDIA = 12 * 1024 * 1024;
 const HASH_RE = /^[a-f0-9]{64}$/;
 
@@ -49,6 +63,7 @@ const firstParty = (c) => c.replace(/;\s*Partitioned/gi, '').replace(/;\s*SameSi
 
 export function createAccounts({ baseUrl, dataKey, store, fetchImpl = (...a) => fetch(...a), now = () => Date.now() }) {
   const sessions = new Map(); // sha256(session cookie) -> { user, until }
+  const limits = createLimiter({ now });
   const locks = new Map(); // user -> promise chain, so two devices' writes don't interleave
   let seal = null, sealFor = '';
   const sealer = () => { const k = dataKey(); if (!k) return null; if (k !== sealFor) { seal = createSeal(k); sealFor = k; } return seal; };
@@ -82,6 +97,19 @@ export function createAccounts({ baseUrl, dataKey, store, fetchImpl = (...a) => 
     if (req.headers['content-type']) headers['Content-Type'] = req.headers['content-type'];
     if (req.headers['user-agent']) headers['User-Agent'] = req.headers['user-agent'];
     const body = req.method === 'GET' || req.method === 'HEAD' ? undefined : await readRaw(req, 64 * 1024);
+    const rule = LIMITS[path];
+    if (rule) {
+      const [perEmail, shared, windowMs] = rule;
+      let email = '';
+      try { email = String(JSON.parse(body?.toString('utf8') || '{}').email || '').trim().toLowerCase(); } catch {}
+      // change-password has no email in its body: the session it runs for is the key
+      const who = email || (token ? `session:${tokenKey(token)}` : '');
+      // the per-email count first, so hammering one address doesn't also use up everyone's shared allowance
+      const b = who ? limits.hit(`${path}|${who}`, perEmail, windowMs) : { ok: true };
+      const a = b.ok ? limits.hit(`${path}|all`, shared, windowMs) : { ok: true };
+      const blocked = !b.ok ? b : !a.ok ? a : null;
+      if (blocked) return tooMany(res, blocked.retryAfter, 'Too many tries. Wait a few minutes and try again.');
+    }
     const r = await fetchImpl(`${base}/${path}`, { method: req.method, headers, body, redirect: 'manual' });
     if (path === 'sign-out' && token) sessions.delete(tokenKey(token));
     const out = { 'Content-Type': r.headers.get('content-type') || 'application/json', 'Cache-Control': 'no-store' };

@@ -23,7 +23,10 @@ export function readEnv(file) {
 
 // The process environment comes first and the files override it, so a host with no .env (Render) reads its dashboard
 // variables, and a local .env still wins on this machine.
-export const appEnv = (root, app) => ({ ...process.env, ...readEnv(path.join(root, '.env')), ...readEnv(path.join(root, '.env.local')), ...(app ? readEnv(path.join(root, app, '.env')) : {}) });
+// SEAMLESS_NO_ENV_FILES=1 (tests) reads the process environment only, so a test server never picks up the real
+// database or keys from a local .env.
+export const appEnv = (root, app) => (process.env.SEAMLESS_NO_ENV_FILES === '1' ? { ...process.env }
+  : { ...process.env, ...readEnv(path.join(root, '.env')), ...readEnv(path.join(root, '.env.local')), ...(app ? readEnv(path.join(root, app, '.env')) : {}) });
 
 // Only these names ever reach the browser (served as <app>/env.js). Everything else in .env stays on the server.
 export const BROWSER_KEYS = ['GEMINI_API_KEY', 'GEMINI_MODEL'];
