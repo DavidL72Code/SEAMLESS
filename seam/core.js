@@ -271,6 +271,30 @@
   }
 
   /** Enforce hard constraints on model-proposed outfits. ok(item) says which pieces may be used (default: no flags). */
+  /**
+   * The pieces a request names ("my bomber", "the black puffer"), so the user's own pick is worn whatever the weather.
+   * A word of a piece's type names it when at most two pieces in the pool share it (a colour word in the text narrows
+   * the match); "a jacket" names no one piece. ids: pieces the model picked for the request, kept only when the text
+   * names their kind ("jacket" for a denim jacket), so a model can't waive the weather on pieces nobody asked for.
+   */
+  function namedPieces(text, pool, ids = []) {
+    const t = ` ${String(text || '').toLowerCase().replace(/[^a-z0-9' -]/g, ' ')} `;
+    const said = (w) => new RegExp(`[^a-z]${w}(e?s)?[^a-z]`).test(t);
+    const words = (i) => [...new Set(String(`${i.type || ''} ${i.name || ''}`).toLowerCase().split(/[^a-z-]+/).filter((w) => w.length >= 4 && !S.COLOR[w]))];
+    const kind = (i) => String(i.type || '').toLowerCase().split(/[^a-z-]+/).filter((w) => w.length >= 4);
+    const colors = Object.keys(S.COLOR).filter((c) => said(c));
+    const out = new Set();
+    for (const i of pool) {
+      const hit = words(i).filter(said);
+      if (!hit.length) continue;
+      let same = pool.filter((j) => hit.some((w) => words(j).includes(w)));
+      if (colors.length) same = same.filter((j) => colors.some((c) => S.colorsOf(j).includes(c) || String(j.name).toLowerCase().includes(c)));
+      if (same.includes(i) && same.length <= 2) out.add(i.id);
+    }
+    for (const id of ids || []) { const i = pool.find((x) => x.id === id); if (i && kind(i).some(said)) out.add(i.id); }
+    return [...out];
+  }
+
   function validateOutfits(outfits, items, ok = wearable) {
     const byId = new Map(items.map((i) => [i.id, i]));
     const valid = [], violations = [];
@@ -458,6 +482,79 @@
     const low = String(text || '').toLowerCase();
     return DAYS.map((re, d) => [low.search(re), d]).filter(([at]) => at >= 0).sort((a, b) => a[0] - b[0]).map(([, d]) => d);
   }
+  // Calendar dates the user typed ("December 12 to 13", "Dec 12-14", "12/12", "the 5th of March"), as YYYY-MM-DD,
+  // ranges expanded. A date more than 60 days back is read as next year's. These beat any weekday the text names.
+  const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+  const localIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  function explicitDates(text, now = new Date()) {
+    const low = String(text || '').toLowerCase(), out = new Set();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const at = (m, d) => {
+      if (!(m >= 0 && m < 12 && d >= 1 && d <= 31)) return null;
+      let t = new Date(today.getFullYear(), m, d);
+      if (t.getMonth() !== m) return null;
+      if (t - today < -60 * 864e5) t = new Date(today.getFullYear() + 1, m, d);
+      return t;
+    };
+    const add = (a, b) => { if (!a) return; const end = b && b >= a && b - a <= 31 * 864e5 ? b : a; for (let t = new Date(a); t <= end; t.setDate(t.getDate() + 1)) out.add(localIso(t)); };
+    const mon = '(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\.?';
+    const num = '(\\d{1,2})(?:st|nd|rd|th)?\\b';
+    const to = '\\s*(?:-|–|—|to|through|thru|until|till)\\s*';
+    const mi = (s) => MONTHS.indexOf(s.slice(0, 3));
+    // "December 12", "Dec 12 to 13", "Dec 30 - Jan 2"
+    for (const m of low.matchAll(new RegExp(`\\b${mon}\\s+${num}(?:${to}(?:${mon}\\s+)?${num})?`, 'g'))) {
+      const a = at(mi(m[1]), +m[2]);
+      add(a, m[4] ? at(m[3] ? mi(m[3]) : mi(m[1]), +m[4]) : null);
+    }
+    // "12 December", "the 5th of March", "12-13 December"
+    for (const m of low.matchAll(new RegExp(`\\b${num}(?:${to}${num})?\\s+(?:of\\s+)?${mon}`, 'g'))) {
+      const a = at(mi(m[3]), +m[1]);
+      add(a, m[2] ? at(mi(m[3]), +m[2]) : null);
+    }
+    // "12/12", "12/12-12/14" (month/day; a slash with a year is fine too)
+    for (const m of low.matchAll(/\b(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?(?:\s*(?:-|–|to|through)\s*(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?)?\b/g)) {
+      add(at(+m[1] - 1, +m[2]), m[3] ? at(+m[3] - 1, +m[4]) : null);
+    }
+    return [...out].sort();
+  }
+  // A plan's days against what the user said. Typed dates win: every day must fall on one, and a weekday the user
+  // names is read inside those dates ("December 12 to 13: dinner Saturday" is the 12th, the Saturday in that range).
+  // With no typed dates, an event tied to a weekday must land on that weekday's date ("gym Wednesday"), and one that
+  // already passed this week is left out rather than moved (the model tends to shuffle days to spread outfits).
+  const WEEKDAY_NAMES = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+  const FILLER = /^(this|next|on|and|the|every|until|from|by|at|for|is|in|out|night|nights|evening|morning|afternoon|day|days|late|early|all|each|both|then|also|or|but|with|to)$/;
+  function weekdayProblems(days, said, now = new Date()) {
+    const text = String(said || '').toLowerCase(), problems = [];
+    const typed = explicitDates(said, now), dayOf = (iso) => new Date(`${iso}T12:00`).getDay();
+    if (typed.length) {
+      const off = [...new Set((days || []).map((d) => d.date).filter((d) => !typed.includes(d)))];
+      if (off.length) problems.push(`The user asked for ${typed.join(', ')}. ${off.join(', ')} ${off.length > 1 ? 'are' : 'is'} outside those dates: plan only those dates, with their forecast.`);
+    }
+    const thisWeek = /\bthis week\b/.test(text), dow = now.getDay(), monIdx = (d) => (d + 6) % 7;
+    const pairs = [];
+    const day = '(sunday|monday|tuesday|wednesday|thursday|friday|saturday)s?';
+    for (const m of text.matchAll(new RegExp(`([a-z]{3,})\\s+(?:on\\s+)?${day}\\b`, 'g'))) pairs.push([m[1], WEEKDAY_NAMES.indexOf(m[2])]);
+    for (const m of text.matchAll(new RegExp(`\\b${day}\\s+([a-z]{3,})`, 'g'))) pairs.push([m[2], WEEKDAY_NAMES.indexOf(m[1])]);
+    for (const [word, wd] of pairs) {
+      if (FILLER.test(word)) continue;
+      const mine = (days || []).filter((d) => String(d.occasion || '').toLowerCase().includes(word));
+      if (!mine.length) continue;
+      const name = WEEKDAY_NAMES[wd][0].toUpperCase() + WEEKDAY_NAMES[wd].slice(1);
+      if (typed.length) {
+        const hits = typed.filter((d) => dayOf(d) === wd);
+        if (!hits.length) continue; // the typed dates have no such weekday: the dates win, the weekday is ignored
+        for (const d of mine) if (!hits.includes(d.date)) problems.push(`The user said ${word} on ${name}: within their dates that is ${hits.join(' or ')}, not ${d.date}.`);
+        continue;
+      }
+      const passed = thisWeek && monIdx(wd) < monIdx(dow);
+      const date = localIso(new Date(now.getFullYear(), now.getMonth(), now.getDate() + ((wd - dow + 7) % 7)));
+      for (const d of mine) {
+        if (passed) problems.push(`"${word}" was ${name}, which has already passed this week: leave that day out of the plan (say so in another day's why) instead of moving it to ${d.date}.`);
+        else if (d.date !== date) problems.push(`The user said ${word} on ${name}: that is ${date}, not ${d.date}. Put it on ${date}.`);
+      }
+    }
+    return [...new Set(problems)];
+  }
   function detections(answer, w, h) {
     const list = Array.isArray(answer) ? answer : answer?.items || answer?.garments || answer?.detections || [];
     const boxed = list.map((x) => {
@@ -502,7 +599,8 @@
    *  Outfits come only from the closet: a rule the closet can't meet (no coat, nothing dressier, one top) becomes a
    *  note for that day, never a demand to buy something.
    *  Returns { problems, valid: [day], packing: [ids], notes: { date: [text] } }. */
-  function checkTripPlan(plan, items, wx = {}, { ok = wearable } = {}) {
+  // wanted: pieces the user asked to wear (namedPieces): a day that wears one gets weather notes for it, not problems
+  function checkTripPlan(plan, items, wx = {}, { ok = wearable, wanted = [] } = {}) {
     const byId = new Map(items.map((i) => [i.id, i])), problems = [], valid = [], notes = {};
     const days = plan?.days || [];
     if (!days.length) return { problems: ['Plan at least one day.'], valid, packing: [], notes };
@@ -517,7 +615,7 @@
       if (!passed.length) return;
       const ps = passed[0].item_ids.map((id) => byId.get(id)), w = wx[d.date];
       // the stylist's rules (seam/style.js): layers, the weather, formality, colors, patterns
-      const look = S.checkLook(ps, { wx: w || null, formality: Number.isFinite(d.formality) ? d.formality : null, pool, tag, kind: d.occasion_kind || null });
+      const look = S.checkLook(ps, { wx: w || null, formality: Number.isFinite(d.formality) ? d.formality : null, pool, tag, kind: d.occasion_kind || null, wanted });
       problems.push(...look.problems);
       notes[d.date] = [...(notes[d.date] || []), ...look.notes];
       if (!w && Object.keys(wx).length) problems.push(`${tag} has no forecast. Call get_forecast for that date, or pick a date inside it.`);
@@ -536,10 +634,48 @@
       else (notes[order[k].date] = notes[order[k].date] || []).push(`${again.map((id) => byId.get(id).name).join(', ')} repeats: it's the only top that fits.`);
     }
     const packing = [...new Set(valid.flatMap((d) => d.item_ids))];
+    // one person wears the whole plan: menswear on one day and womenswear on another is two people's trip
+    const hard = [];
+    const sides = { men: [], women: [] };
+    packing.forEach((id) => { const i = byId.get(id), a = i && S.audienceOf(i); if (a === 'men' || a === 'women') sides[a].push(i.name); });
+    if (sides.men.length && sides.women.length) hard.push(`The plan mixes menswear (${sides.men.slice(0, 3).join(', ')}) and womenswear (${sides.women.slice(0, 3).join(', ')}) across days. It's one person's plan: keep every day to one side.`);
+    problems.push(...hard);
     if (plan.packing_limit && packing.length > plan.packing_limit) problems.push(`The plan packs ${packing.length} pieces; the limit is ${plan.packing_limit}. Reuse bottoms, shoes, and layers.`);
     const shoes = packing.filter((id) => byId.get(id)?.category === 'shoes');
     if (plan.packing_limit && shoes.length > 2) problems.push(`The plan packs ${shoes.length} pairs of shoes; carry-on fits 2.`);
-    return { problems, valid, packing, notes };
+    return { problems, valid, packing, notes, hard };
+  }
+
+  /**
+   * A plan the agent couldn't fix in three tries, fixed in code: each day that fails the check gets the swaps its problems
+   * name (S.repairLook: boots for the rain, one coat instead of two), and a day no swap can save is left out with the
+   * reason. What's shown then always passes the day checks (the Dec 3 eval showed 4 of 8 plans with the problems still
+   * in them). Plan-wide problems that no single day causes (the packing limit) stay in problems. Returns checkTripPlan's
+   * result for the repaired plan, plus repaired (dates code changed) and dropped ([{ date, occasion, why }]).
+   */
+  function repairTripPlan(plan, items, wx = {}, { ok = wearable, wanted = [] } = {}) {
+    const byId = new Map(items.map((i) => [i.id, i])), pool = items.filter(ok), kept = [], repaired = [], dropped = [];
+    for (const d of plan?.days || []) {
+      const day = (x) => checkTripPlan({ days: [x] }, items, wx, { ok, wanted }).problems;
+      if (!day(d).length) { kept.push(d); continue; }
+      // ids that don't exist or can't be worn come off first; the swaps fill what's missing
+      const ps = (d.item_ids || []).map((id) => byId.get(id)).filter((i) => i && ok(i));
+      const opts = { wx: wx[d.date] || null, formality: Number.isFinite(d.formality) ? d.formality : null, pool, tag: d.date, kind: d.occasion_kind || null, wanted };
+      // the swaps the problems name; then, for a problem with nothing to swap in ("two outer layers: keep one"), the
+      // same with one piece taken off, fewest problems first
+      // only an extra layer or an accessory comes off: never the shoes, the bottom, a dress, or the layer next to the skin
+      const spare = (i) => !wanted.includes(i.id) && (i.category === 'accessory' || (['top', 'outerwear'].includes(i.category) && S.layerOf(i).layer !== 'base'));
+      const tries = [ps, ...ps.filter(spare).map((x) => ps.filter((i) => i !== x))];
+      let best = null;
+      for (const t of tries) {
+        const fixed = { ...d, item_ids: S.repairLook(t, opts, 3).pieces.map((i) => i.id) }, left = day(fixed);
+        if (!best || left.length < best.left.length) best = { fixed, left };
+        if (!left.length) break;
+      }
+      if (!best.left.length) { kept.push(best.fixed); repaired.push(d.date); } else dropped.push({ date: d.date, occasion: d.occasion || '', why: best.left[0] });
+    }
+    // repairs can make two days share a top: the plan-wide check runs on what's left
+    return { ...checkTripPlan({ ...plan, days: kept }, items, wx, { ok, wanted }), repaired, dropped };
   }
 
   /**
@@ -564,7 +700,60 @@
     return out;
   }
 
-  const api = { todaysPlans, weekdaysIn, fitStyle, normalizeChart, findSize, estimateBody, recommend, lengthLimits, wearable, gaugeFit, fitsYou, SIZED, saysDifferent, validateOutfits, checkRedraft, tasteProfile, tasteBrief, checkTripPlan, tryOnSteps, duplicates, boxToCrop, detections, maskBounds, groupOf, DIMS, EASE };
+  // ---------- what the user told Seamless to remember (Ask writes it, the calendar, Ask, and Daily read it) ----------
+  // facts: lasting things about the user; routines: weekly ("classes Tue, Wed, Fri"); events: dated ("wedding 2027-06-14")
+  const DOW_NAMES = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+  const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const dateOf = (s) => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
+  const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) && !Number.isNaN(+dateOf(s));
+  const isTime = (s) => /^([01]\d|2[0-3]):[0-5]\d$/.test(String(s || ''));
+  const txt = (v, n) => String(v ?? '').replace(/[\u0000-\u001f​-‏‪-‮⁠-⁩﻿]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+  const dayIndex = (d) => (typeof d === 'number' ? d : DOW_NAMES.findIndex((n) => n.startsWith(String(d).toLowerCase().slice(0, 3))));
+
+  /** Memory cleaned and capped; past events (older than yesterday) dropped. */
+  function cleanMemory(m = {}, today = ymd(new Date())) {
+    const yesterday = ymd(new Date(+dateOf(today) - 864e5));
+    const id = (x, k) => txt(x.id, 24) || `${k}${Math.random().toString(36).slice(2, 8)}`;
+    const facts = (Array.isArray(m.facts) ? m.facts : []).map((f) => ({ id: id(f, 'f'), text: txt(f.text, 160), at: +f.at || Date.now() })).filter((f) => f.text).slice(-40);
+    const routines = (Array.isArray(m.routines) ? m.routines : []).map((r) => ({
+      id: id(r, 'r'), what: txt(r.what, 60), days: [...new Set((Array.isArray(r.days) ? r.days : []).map(dayIndex).filter((d) => d >= 0 && d <= 6))].sort(),
+      ...(isTime(r.time) ? { time: r.time } : {}), ...(isTime(r.end) ? { end: r.end } : {}), ...(txt(r.place, 80) ? { place: txt(r.place, 80) } : {}),
+      ...(txt(r.dress, 80) ? { dress: txt(r.dress, 80) } : {}), ...(isDate(r.until) ? { until: r.until } : {}), at: +r.at || Date.now(),
+    })).filter((r) => r.what && r.days.length && !(r.until && r.until < today)).slice(-20);
+    const events = (Array.isArray(m.events) ? m.events : []).map((e) => ({
+      id: id(e, 'e'), what: txt(e.what, 80), date: isDate(e.date) ? e.date : '', ...(isTime(e.time) ? { time: e.time } : {}),
+      ...(txt(e.place, 80) ? { place: txt(e.place, 80) } : {}), ...(txt(e.dress, 80) ? { dress: txt(e.dress, 80) } : {}), ...(txt(e.note, 160) ? { note: txt(e.note, 160) } : {}), at: +e.at || Date.now(),
+    })).filter((e) => e.what && e.date && e.date >= yesterday).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 50);
+    return { facts, routines, events };
+  }
+
+  /** Calendar entries (Google Calendar's shape) for every routine day and event from `from` to `to` (YYYY-MM-DD). */
+  function memoryOccurrences(memory, from, to) {
+    const m = cleanMemory(memory || {}, from), out = [];
+    const at = (date, time) => (time ? `${date}T${time}:00` : date);
+    const endOf = (date, x) => (x.time ? at(date, x.end || `${String(Math.min(23, +x.time.slice(0, 2) + 1)).padStart(2, '0')}${x.time.slice(2)}`) : date);
+    const entry = (id, date, x) => ({ id, title: x.what, start: at(date, x.time), end: endOf(date, x), allDay: !x.time, location: x.place || '', notes: [x.dress, x.note].filter(Boolean).join('; '), from: 'memory' });
+    m.events.filter((e) => e.date >= from && e.date <= to).forEach((e) => out.push(entry(`mem-${e.id}`, e.date, e)));
+    let d = dateOf(from); const last = dateOf(to);
+    for (let k = 0; d <= last && k < 400; k++, d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) {
+      const day = ymd(d);
+      m.routines.forEach((r) => { if (r.days.includes(d.getDay()) && !(r.until && day > r.until)) out.push(entry(`mem-${r.id}-${day}`, day, r)); });
+    }
+    return out.sort((a, b) => a.start.localeCompare(b.start));
+  }
+
+  /** One paragraph for an agent's prompt: what the user told Seamless before. */
+  function memoryBrief(memory, today = ymd(new Date())) {
+    const m = cleanMemory(memory || {}, today), days = (r) => r.days.map((d) => DOW_NAMES[d].slice(0, 3)).join(', ');
+    const told = (x) => (x.at ? `, told ${new Date(x.at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}` : '');
+    const parts = [];
+    if (m.routines.length) parts.push(`Weekly: ${m.routines.map((r) => `${r.what} on ${days(r)}${r.time ? ` at ${r.time}` : ''}${r.place ? ` (${r.place})` : ''}${r.dress ? `, ${r.dress}` : ''}${r.until ? `, until ${r.until}` : ''}${told(r)} [id ${r.id}]`).join('; ')}.`);
+    if (m.events.length) parts.push(`Coming up: ${m.events.map((e) => `${e.what} on ${e.date}${e.time ? ` at ${e.time}` : ''}${e.place ? ` in ${e.place}` : ''}${e.dress ? `, ${e.dress}` : ''}${e.note ? ` (${e.note})` : ''}${told(e)} [id ${e.id}]`).join('; ')}.`);
+    if (m.facts.length) parts.push(`About them: ${m.facts.map((f) => `${f.text}${told(f)} [id ${f.id}]`).join('; ')}.`);
+    return parts.join('\n');
+  }
+
+  const api = { repairTripPlan, namedPieces, cleanMemory, memoryOccurrences, memoryBrief, todaysPlans, weekdaysIn, explicitDates, weekdayProblems, fitStyle, normalizeChart, findSize, estimateBody, recommend, lengthLimits, wearable, gaugeFit, fitsYou, SIZED, saysDifferent, validateOutfits, checkRedraft, tasteProfile, tasteBrief, checkTripPlan, tryOnSteps, duplicates, boxToCrop, detections, maskBounds, groupOf, DIMS, EASE };
   root.SeamCore = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

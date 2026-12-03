@@ -25,8 +25,19 @@ export function readEnv(file) {
 // variables, and a local .env still wins on this machine.
 // SEAMLESS_NO_ENV_FILES=1 (tests) reads the process environment only, so a test server never picks up the real
 // database or keys from a local .env.
+// NAME_FROM=<file>#<VAR> borrows one value from another .env (path relative to the app folder) at read time, so a key
+// can be shared without copying it: GEMINI_API_KEY_FROM=../thirdeye/.env#GEMINI_API_KEY. The borrowed value wins.
+const borrow = (env, root, app) => {
+  for (const [k, ref] of Object.entries(env)) {
+    const m = /^([A-Za-z_][A-Za-z0-9_]*)_FROM$/.exec(k), r = /^(.+)#([A-Za-z_][A-Za-z0-9_]*)$/.exec(String(ref || ''));
+    if (!m || !r) continue;
+    const v = readEnv(path.resolve(path.join(root, app || ''), r[1]))[r[2]];
+    if (v) env[m[1]] = v;
+  }
+  return env;
+};
 export const appEnv = (root, app) => (process.env.SEAMLESS_NO_ENV_FILES === '1' ? { ...process.env }
-  : { ...process.env, ...readEnv(path.join(root, '.env')), ...readEnv(path.join(root, '.env.local')), ...(app ? readEnv(path.join(root, app, '.env')) : {}) });
+  : borrow({ ...process.env, ...readEnv(path.join(root, '.env')), ...readEnv(path.join(root, '.env.local')), ...(app ? readEnv(path.join(root, app, '.env')) : {}) }, root, app));
 
 // Only these names ever reach the browser (served as <app>/env.js). Everything else in .env stays on the server.
 export const BROWSER_KEYS = ['GEMINI_API_KEY', 'GEMINI_MODEL'];

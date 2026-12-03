@@ -79,6 +79,9 @@
   // models that just hit a rate limit sit out until their cooldown ends, so the next request doesn't wait on them again.
   // Google Search grounding has its own free quota, so search calls cool down separately from plain calls.
   const coolUntil = new Map();
+  // a model that stays overloaded sits out longer each time (1, 2, 4... up to 10 minutes) until it answers again:
+  // in the Dec 3 eval gemini-3.1-flash-lite answered 0 of 23 calls, and every call still waited on it
+  const busyStreak = new Map();
   const now = () => Date.now();
   const usesSearch = (body) => (body.tools || []).some((t) => t.google_search);
   // models this key can't use are remembered for a day across page loads, so no request is wasted on them
@@ -99,11 +102,14 @@
     const models = ready.length ? ready : all;
     let lastErr, dropped = false; // dropped: an earlier model is missing or out of quota for today
     let sawQuota = null, sawBusy = null; // the reason worth reporting if every model fails
-    for (let mi = 0; mi < models.length; mi++) {
+    let tries = 0; // across models: past api.maxAttempts the call gives up, so one step can't stall a run for minutes
+    models: for (let mi = 0; mi < models.length; mi++) {
       const model = models[mi], next = models[mi + 1];
       for (let attempt = 0; attempt < 2; attempt++) {
+        if (++tries > api.maxAttempts) break models;
         try {
           const json = await callModel(model, body, signal);
+          busyStreak.delete(model);
           // remember a Flash-Lite model that replaced a missing or used-up one; a regular Flash fallback is never saved,
           // so the next call still starts on Flash-Lite
           if (!search && !prefer.length && model !== preferred && dropped && isLite(model)) setModel(model);
@@ -132,7 +138,10 @@
             continue;
           }
           if (e.status === 429) coolUntil.set(lane(model), now() + (retryDelayMs(e.details) ?? 60000));
-          if (busy) coolUntil.set(model, now() + 60000); // overloaded twice running: let the next request start elsewhere
+          if (busy) { // overloaded twice running: let the next request start elsewhere, longer each time it happens
+            const k = (busyStreak.get(model) || 0) + 1; busyStreak.set(model, k);
+            coolUntil.set(model, now() + Math.min(600000, 60000 * 2 ** (k - 1)));
+          }
           if (busy || e.status === 429) break; // still failing after a retry: next model
           throw e;
         }
@@ -355,6 +364,6 @@
   const PHONE = /(?<![\w+-])(?:\+\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2,4}){2,4}|\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4})(?![\w-])/g;
   const redact = (text) => String(text ?? '').replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '[email hidden]').replace(PHONE, '[number hidden]');
 
-  const api = root.Gemini = { preferEnv: false, SAFETY, untrusted, guardRequest, redact, timeoutMs: 60000, getKey, setKey, getModel, setModel, hasKey, storedKey, storedModel, keySource, generate, json, grounded, runAgent, parseJSON, textOf, fileToInline, fileToPart, loadImage, GeminiError, FALLBACK_MODELS, SEARCH_MODELS, isLite };
+  const api = root.Gemini = { preferEnv: false, SAFETY, untrusted, guardRequest, redact, timeoutMs: 60000, maxAttempts: 5, getKey, setKey, getModel, setModel, hasKey, storedKey, storedModel, keySource, generate, json, grounded, runAgent, parseJSON, textOf, fileToInline, fileToPart, loadImage, GeminiError, FALLBACK_MODELS, SEARCH_MODELS, isLite };
   if (typeof module !== 'undefined') module.exports = root.Gemini;
 })(typeof window !== 'undefined' ? window : globalThis);

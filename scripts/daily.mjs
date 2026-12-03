@@ -68,9 +68,17 @@ export function loadGemini(root, env, fetchImpl = fetch) {
 
 export function createDaily({ root, dataDir, store = fileStore(dataDir), env = () => ({}), gcal, fetchImpl = fetch, now = () => new Date(), desktopNotify = process.platform === 'darwin' } = {}) {
   const S = require('../seam/style.js'), C = require('../seam/core.js');
-  const blank = () => ({ prefs: { enabled: false, wake: '07:00', city: '', notify: true, quiet: [22, 7] }, closet: [], worn: [], memory: [], days: {}, prep: [], questions: [], runs: [], sent: [], seen: {}, handled: {} });
+  const blank = () => ({ prefs: { enabled: false, wake: '07:00', city: '', notify: true, quiet: [22, 7] }, closet: [], worn: [], memory: [], userMemory: {}, days: {}, prep: [], questions: [], runs: [], sent: [], seen: {}, handled: {} });
   let st = { ...blank(), ...(store.getDoc('daily') || {}) };
   const save = () => store.putDoc('daily', st);
+  const cal = {
+    async events(from, to) {
+      const r = await gcal.events(from, to);
+      const mine = C.memoryOccurrences(st.userMemory, dayKey(from), dayKey(to));
+      if (!mine.length) return r;
+      return { source: r.source === 'google' ? 'google' : 'memory', events: [...(r.source === 'google' ? r.events : []), ...mine] };
+    },
+  };
   const streams = new Set();
   const emit = (type, data = {}) => { for (const res of streams) res.write(`event: ${type}\ndata: ${JSON.stringify(data)}\n\n`); };
   let running = null, again = null;
@@ -144,6 +152,7 @@ Decided earlier (holds until the event changes): ${Object.entries(st.handled).ma
 Prep waiting: ${st.prep.filter((x) => !x.done).map((x) => `${x.text} (by ${x.by})`).join('; ') || 'none'}
 Questions waiting for the user: ${st.questions.filter((q) => !q.answer).map((q) => q.question).join(' | ') || 'none'}${st.questions.some((q) => q.answer && !q.used) ? `\nThe user answered: ${st.questions.filter((q) => q.answer && !q.used).map((q) => `"${q.question}" → ${G_untrusted(q.answer)}`).join(' | ')}` : ''}
 What you remember about the user: ${st.memory.join('; ') || 'nothing yet'}
+${(() => { const b = C.memoryBrief(st.userMemory, dayKey(t)); return b ? `What the user told Seamless (their routines and dated events are on the calendar you read):\n${b}` : ''; })()}
 Notifications sent today: ${sentToday()} of ${NOTES_PER_DAY}. Quiet hours ${st.prefs.quiet[0]}:00 to ${st.prefs.quiet[1]}:00.`;
   }
   let G_untrusted = (t) => t; // set per run, from the loaded client
@@ -157,10 +166,10 @@ Notifications sent today: ${sentToday()} of ${NOTES_PER_DAY}. Quiet hours ${st.p
       { name: 'get_calendar', description: 'Events between two dates (YYYY-MM-DD, inclusive).',
         parameters: { type: 'object', properties: { from: { type: 'string' }, to: { type: 'string' } } },
         execute: async ({ from = today, to = last }) => {
-          const r = await gcal.events(new Date(`${from}T00:00`), new Date(`${to}T23:59`));
+          const r = await cal.events(new Date(`${from}T00:00`), new Date(`${to}T23:59`));
           st.events = Object.values({ ...Object.fromEntries((st.events || []).map((e) => [e.id, e])), ...Object.fromEntries(r.events.map((e) => [e.id, e])) })
             .filter((e) => dayKey(e.end || e.start) >= dayKey(now())).slice(0, 100); // what the page shows next to each look
-          return { source: r.source === 'sample' ? 'a sample week (no calendar connected)' : r.source === 'none' ? 'no calendar connected: plan each day from the weather and the closet' : 'Google Calendar', events: r.events.map(wrap) };
+          return { source: r.source === 'sample' ? 'a sample week (no calendar connected)' : r.source === 'none' ? 'no calendar connected: plan each day from the weather and the closet' : r.source === 'memory' ? "the user's routines and dated events they told Seamless" : 'Google Calendar', events: r.events.map(wrap) };
         } },
       { name: 'get_forecast', description: 'Daily weather for a place: low, high, feels-like low, rain chance, wind. One call covers a date range of up to 16 days.',
         parameters: { type: 'object', properties: { place: { type: 'string' }, from: { type: 'string' }, to: { type: 'string' } }, required: ['place'] },
@@ -248,7 +257,7 @@ Notifications sent today: ${sentToday()} of ${NOTES_PER_DAY}. Quiet hours ${st.p
         parameters: { type: 'object', properties: { summary: { type: 'string' } }, required: ['summary'] },
         ends: (r) => !r.error,
         execute: async ({ summary }) => {
-          const r = await gcal.events(now(), new Date(+now() + HORIZON_DAYS * 864e5)).catch(() => null);
+          const r = await cal.events(now(), new Date(+now() + HORIZON_DAYS * 864e5)).catch(() => null);
           if (r) st.events = Object.values({ ...Object.fromEntries((st.events || []).map((e) => [e.id, e])), ...Object.fromEntries(r.events.map((e) => [e.id, e])) });
           const open = (r?.events || []).filter((e) => new Date(e.end || e.start) > now() && st.handled[e.id]?.sig !== sigOf(e));
           if (open.length && run.dones++ < 2) return { error: `Not done: no decision yet for ${open.map((e) => `"${e.title}" (${e.id}, ${e.start})`).join(', ')}. For each, plan_look, add_prep, ask_user, or skip_event with why.` };
@@ -296,7 +305,7 @@ Notifications sent today: ${sentToday()} of ${NOTES_PER_DAY}. Quiet hours ${st.p
     if (st.seen.morning !== dayKey(t) && hourOf(t) >= hh + mm / 60) { st.seen.morning = dayKey(t); save(); await run('morning'); return; }
     if (t - lastCal > 30 * 60000) {
       lastCal = +t;
-      const r = await gcal.events(t, new Date(+t + HORIZON_DAYS * 864e5)).catch(() => null);
+      const r = await cal.events(t, new Date(+t + HORIZON_DAYS * 864e5)).catch(() => null);
       if (r) { const ch = st.seen.events ? calendarChanges(st.seen.events, r.events) : []; st.seen.events = r.events; save(); if (ch.length) await run('calendar changed', ch.join('; ')); }
     }
     if (t - lastWx > 3 * 3600000 && st.prefs.city) {
@@ -332,6 +341,7 @@ Notifications sent today: ${sentToday()} of ${NOTES_PER_DAY}. Quiet hours ${st.p
       const before = laundry(st.closet);
       if (Array.isArray(b.closet)) st.closet = b.closet.slice(0, 500).map((i) => ({ ...i, image: undefined }));
       if (Array.isArray(b.worn)) st.worn = b.worn.slice(0, 200);
+      if (b.memory && typeof b.memory === 'object') st.userMemory = C.cleanMemory(b.memory, dayKey(now()));
       if (b.prefs && typeof b.prefs === 'object') st.prefs = { ...st.prefs, ...Object.fromEntries(Object.entries(b.prefs).filter(([k]) => ['enabled', 'wake', 'city', 'notify'].includes(k))) };
       save(); send(res, 200, view());
       if (st.prefs.enabled && !was) run('turned on'); // the first plan, right away

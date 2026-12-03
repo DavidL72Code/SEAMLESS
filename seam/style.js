@@ -371,7 +371,10 @@
   // kind: the occasion's kind when it has rules of its own (wedding, funeral, gym, interview, black_tie), as the stylist
   // named it; code never reads it off the occasion's words
   // aesthetic: a named style the user asked for (an AESTHETIC_LANES key), as the stylist named it
-  function checkLook(pieces, { wx = null, formality = null, pool = [], tag = 'This outfit', kind = null, aesthetic = null } = {}) {
+  // wanted: ids of pieces the user asked to wear (their own words name them). The weather never vetoes those: a weather
+  // problem about one, or one the outfit can't fix while keeping it, rides along as a note instead (a bomber in Miami
+  // because they want it). requireWanted: every outfit must wear them (the stylist's drafts; a plan's days don't).
+  function checkLook(pieces, { wx = null, formality = null, pool = [], tag = 'This outfit', kind = null, aesthetic = null, wanted = [], requireWanted = false } = {}) {
     // a workout (a run, a ride, yoga, the gym): moving warms you, so dress about 10°F warmer than the forecast (the
     // style playbook's running videos)
     // (the Boston jog run put a down parka and jeans on a runner)
@@ -487,6 +490,7 @@
     // the weather
     const warmth = tops.reduce((s, i) => s + warmthOf(i), 0);
     let need = null;
+    const wxFrom = problems.length;
     if (wx && Number.isFinite(wx.feelsLo)) {
       need = warmthNeed(wx.feelsLo);
       if (warmth < need) {
@@ -550,13 +554,25 @@
         else notes.push(`Rain is likely and your only option is suede (${suede.map((i) => i.name).join(', ')}).`);
       }
     }
+    // the user's own pick stands: its weather problems become notes, never a refusal
+    const want = pieces.filter((i) => wanted.includes(i.id));
+    if (want.length && need != null) {
+      const others = tops.filter((i) => !want.includes(i)), keptWarmth = want.filter((i) => TOPWEAR.has(i.category)).reduce((s, i) => s + warmthOf(i), 0) + (others.length ? Math.min(...others.map(warmthOf)) : 0);
+      const theirs = (p) => want.some((i) => p.includes(i.name)) || (/more than the weather needs/.test(p) && keptWarmth > need + 4);
+      const all = problems.splice(wxFrom), kept = all.filter((p) => !theirs(p)), waived = all.filter(theirs);
+      problems.push(...kept);
+      // a heads-up, not the fix the check would ask for ("take a layer off" contradicts keeping it)
+      const hot = waived.some((p) => /too warm|more than the weather needs|heavy|far warmer/.test(p));
+      if (waived.length) notes.push(`You asked for ${want.map((i) => i.name).join(' and ')}, so it stays. ${hot ? `It's warm (${wx.hi}°F, feels like ${wx.feelsLo}°F): wear it open, or carry it once you're too warm.` : `It feels like ${wx.feelsLo}°F at its coldest${wx.rain >= 60 ? ` with a ${wx.rain}% chance of rain` : ''}: ${waived[0].replace(`${tag} `, 'the outfit ').split(/(?<=[.:])\s/)[0].replace(/[.:]$/, '')}.`}`);
+    }
+    if (requireWanted) for (const id of wanted) { const i = pool.find((x) => x.id === id); if (i && !has(i)) problems.push(`${tag} leaves out ${i.name} (${i.id}), which the user asked to wear: put it in.`); }
 
     // formality: within one step of the occasion, or, with no occasion level, no piece three steps from another
     // on a cold day the coat is there for warmth, not the occasion, except on a casual one: a wool overcoat for coffee or
     // movie night is too much when a casual jacket would do (the user's note)
     const coldDay = wx && wx.feelsLo <= 50 && !(Number.isFinite(formality) && formality <= 2);
     const underneath = (i) => TOPWEAR.has(i.category) && i.category !== 'dress' && L(i).layer === 'base' && tops.some((x) => x !== i && ['mid', 'outer'].includes(L(x).layer));
-    const rated = pieces.filter((i) => i.category !== 'accessory' && Number.isFinite(formalityOf(i)) && !(coldDay && i.category === 'outerwear')
+    const rated = pieces.filter((i) => !['accessory', 'fragrance'].includes(i.category) && Number.isFinite(formalityOf(i)) && !(coldDay && i.category === 'outerwear')
       // only a dressed-down piece hides under the jacket (a tee under a trench); a dressier one still shows indoors
       && !(underneath(i) && Number.isFinite(formality) && formalityOf(i) < formality && formality - formalityOf(i) <= 2));
     if (Number.isFinite(formality)) {

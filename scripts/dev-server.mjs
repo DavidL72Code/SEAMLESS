@@ -40,7 +40,8 @@ console.log(`Data: ${store.kind === 'postgres' ? 'Postgres (DATABASE_URL)' : dat
 // accounts: sign-in through Neon Auth (NEON_AUTH_BASE_URL), each closet synced encrypted (SEAMLESS_DATA_KEY)
 const accounts = createAccounts({ store, baseUrl: () => appEnv(root, 'seam').NEON_AUTH_BASE_URL || '', dataKey: () => appEnv(root, 'seam').SEAMLESS_DATA_KEY || '' });
 // signed in: GEMINI_RELAY_PER_HOUR per account (default 120); signed out: GEMINI_RELAY_ANON_PER_HOUR shared (default 60)
-const relay = createGeminiRelay({ key: () => appEnv(root, 'seam').GEMINI_API_KEY || '', userOf: accounts.userOf, perHour: +(process.env.GEMINI_RELAY_PER_HOUR || 120), anonPerHour: +(process.env.GEMINI_RELAY_ANON_PER_HOUR || 60) });
+const relayModels = (process.env.SEAMLESS_MODELS || '').split(',').map((m) => m.trim()).filter(Boolean);
+const relay = createGeminiRelay({ key: () => appEnv(root, 'seam').GEMINI_API_KEY || '', userOf: accounts.userOf, ...(relayModels.length ? { models: relayModels } : {}), perHour: +(process.env.GEMINI_RELAY_PER_HOUR || 120), anonPerHour: +(process.env.GEMINI_RELAY_ANON_PER_HOUR || (hosted ? 60 : 1000)) }); // local: one person, so a roomy shared budget
 const social = createSocial(root, store, { userOf: accounts.userOf, requireAccount: () => hosted && accounts.enabled() }); // Seamless People: shared profiles for this demo server
 const gcal = createGcal({ dataDir, store, env: () => appEnv(root, 'seam') });
 // Daily: one planner per signed-in account when accounts are on; without them (local, no Neon Auth) one for this machine
@@ -85,7 +86,8 @@ http.createServer((req, res) => {
     if (hosted) { res.writeHead(403, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ error: 'Link checks run only on the local app.' })); }
     Promise.resolve(links(req, res, url)).catch(fail(res)); return;
   }
-  if (hosted && url.startsWith('/api/gemini/')) { Promise.resolve(relay(req, res, url)).catch(fail(res)); return; }
+  // Seamless calls Gemini only through this relay, on this machine too: the key never reaches a page
+  if (url.startsWith('/api/gemini/')) { Promise.resolve(relay(req, res, url)).catch(fail(res)); return; }
   if (url.startsWith('/api/auth/') || url === '/api/me' || url.startsWith('/api/me/')) { Promise.resolve(accounts.handle(req, res, url)).catch(fail(res)); return; }
   if (url.startsWith('/api/tryon/')) {
     if (!hosted) { Promise.resolve(tryon.handle(req, res, url)).catch(fail(res)); return; }
@@ -117,7 +119,9 @@ http.createServer((req, res) => {
     // the API key only goes to pages opened on this machine, never to other devices on the network
     const local = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress) && localName(req.headers.host);
     res.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' });
-    return res.end(browserEnvScript(appEnv(root, envMatch[1]), { includeSecrets: local, relay: hosted }));
+    // Seamless never gets the key, even here (it goes through /api/gemini/); the other apps still read it locally
+    const keyless = envMatch[1] === 'seam';
+    return res.end(browserEnvScript(appEnv(root, envMatch[1]), { includeSecrets: local && !keyless, relay: hosted || keyless }));
   }
   // hosted, Vercel serves the site: this server answers only /api and env.js, never its own files (code, node_modules)
   if (hosted) { res.writeHead(404); return res.end('Not found'); }
@@ -136,7 +140,8 @@ http.createServer((req, res) => {
 }).listen(port, host, () => console.log(hosted ? `Hosted API on ${host}:${port} for ${origins.join(', ')}` : `Dev server with live reload: http://localhost:${port}/switchback/  (also /seam/ and /spotter/)`));
 
 let t;
-if (!hosted) fs.watch(root, { recursive: true }, (_, file) => {
+// SEAMLESS_NO_RELOAD=1: no live reload (a long test run in the page survives other edits to the repo)
+if (!hosted && !process.env.SEAMLESS_NO_RELOAD) fs.watch(root, { recursive: true }, (_, file) => {
   if (!file || /(^|\/)(node_modules|tests|scripts|\.git)\//.test(file) || !/(\.(html|css|js)|(^|\/)\.env)$/.test(file)) return;
   clearTimeout(t);
   t = setTimeout(() => {

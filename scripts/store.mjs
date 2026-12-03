@@ -21,6 +21,7 @@ export function fileStore(dir) {
     async putBlob(name, data) { const f = path.join(imgDir, name); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data, { mode: 0o600 }); },
     async delBlob(name) { fs.rmSync(path.join(imgDir, name), { force: true }); },
     async listBlobs(prefix) { try { return fs.readdirSync(path.join(imgDir, prefix)).map((f) => prefix + f); } catch { return []; } },
+    authEmails: async () => [],
     flush: async () => {},
   };
 }
@@ -55,6 +56,8 @@ export function pgStore(query, setup = query) {
     },
     async delBlob(name) { await query('delete from seamless_blobs where name = $1', [name]); },
     async listBlobs(prefix) { return (await query("select name from seamless_blobs where name like $1 escape '\\'", [prefix.replace(/[\\%_]/g, '\\$&') + '%'])).rows.map((r) => r.name); },
+    /** Every account's email from Neon Auth (its neon_auth schema on this database); [] when Auth lives elsewhere. */
+    async authEmails() { try { return (await query('select id, email from neon_auth."user"')).rows.map((r) => ({ id: String(r.id), email: String(r.email || '') })); } catch { return []; } },
     flush: () => chain,
   };
 }

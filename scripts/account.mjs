@@ -29,6 +29,20 @@ const LIMITS = {
 const MAX_SNAPSHOT = 8 * 1024 * 1024, MAX_MEDIA = 12 * 1024 * 1024;
 const HASH_RE = /^[a-f0-9]{64}$/;
 
+/**
+ * The inbox an address delivers to, so one inbox can hold one account: case and spaces don't count, a +tag is dropped
+ * (dave+2@x.com is dave@x.com), and Gmail ignores dots and treats googlemail.com as gmail.com.
+ */
+export function canonicalEmail(email) {
+  const e = String(email || '').trim().toLowerCase(), at = e.lastIndexOf('@');
+  if (at < 1) return e;
+  let local = e.slice(0, at).split('+')[0], domain = e.slice(at + 1);
+  if (domain === 'googlemail.com') domain = 'gmail.com';
+  if (domain === 'gmail.com') local = local.replace(/\./g, '');
+  return `${local}@${domain}`;
+}
+const EMAILS = 'account-emails'; // keyed hash of each account's canonical email -> account id (no addresses stored)
+
 /** Seal/open with a key per account. `master` is 32 bytes, base64. */
 export function createSeal(master) {
   const raw = Buffer.from(String(master || ''), 'base64');
@@ -64,6 +78,20 @@ const firstParty = (c) => c.replace(/;\s*Partitioned/gi, '').replace(/;\s*SameSi
 export function createAccounts({ baseUrl, dataKey, store, fetchImpl = (...a) => fetch(...a), now = () => Date.now() }) {
   const sessions = new Map(); // sha256(session cookie) -> { user, until }
   const limits = createLimiter({ now });
+  // which inboxes already have an account: kept as keyed hashes, filled from Neon Auth's users once, then from every
+  // sign-up and sign-in that succeeds
+  const emailKey = (email) => crypto.createHmac('sha256', String(dataKey() || 'seamless')).update(`email:${canonicalEmail(email)}`).digest('hex');
+  let emailsReady = null;
+  const emailIndex = async () => {
+    emailsReady ||= (async () => {
+      const idx = store.getDoc(EMAILS) || {};
+      for (const u of await (store.authEmails?.() || [])) if (u.email) idx[emailKey(u.email)] ||= u.id;
+      store.putDoc(EMAILS, idx);
+    })().catch((e) => { emailsReady = null; throw e; });
+    await emailsReady;
+    return store.getDoc(EMAILS) || {};
+  };
+  const remember = (email, id) => { if (!email || !id) return; const idx = store.getDoc(EMAILS) || {}; const k = emailKey(email); if (idx[k] !== id) { idx[k] ||= id; store.putDoc(EMAILS, idx); } };
   const locks = new Map(); // user -> promise chain, so two devices' writes don't interleave
   let seal = null, sealFor = '';
   const sealer = () => { const k = dataKey(); if (!k) return null; if (k !== sealFor) { seal = createSeal(k); sealFor = k; } return seal; };
@@ -97,26 +125,40 @@ export function createAccounts({ baseUrl, dataKey, store, fetchImpl = (...a) => 
     if (req.headers['content-type']) headers['Content-Type'] = req.headers['content-type'];
     if (req.headers['user-agent']) headers['User-Agent'] = req.headers['user-agent'];
     const body = req.method === 'GET' || req.method === 'HEAD' ? undefined : await readRaw(req, 64 * 1024);
+    let email = '';
+    try { email = String(JSON.parse(body?.toString('utf8') || '{}').email || ''); } catch {}
     const rule = LIMITS[path];
     if (rule) {
       const [perEmail, shared, windowMs] = rule;
-      let email = '';
-      try { email = String(JSON.parse(body?.toString('utf8') || '{}').email || '').trim().toLowerCase(); } catch {}
-      // change-password has no email in its body: the session it runs for is the key
-      const who = email || (token ? `session:${tokenKey(token)}` : '');
+      // by inbox, so dave+1@ and dave+2@ share one count; change-password has no email: the session is the key
+      const who = email ? canonicalEmail(email) : token ? `session:${tokenKey(token)}` : '';
       // the per-email count first, so hammering one address doesn't also use up everyone's shared allowance
       const b = who ? limits.hit(`${path}|${who}`, perEmail, windowMs) : { ok: true };
       const a = b.ok ? limits.hit(`${path}|all`, shared, windowMs) : { ok: true };
       const blocked = !b.ok ? b : !a.ok ? a : null;
       if (blocked) return tooMany(res, blocked.retryAfter, 'Too many tries. Wait a few minutes and try again.');
     }
-    const r = await fetchImpl(`${base}/${path}`, { method: req.method, headers, body, redirect: 'manual' });
+    // one account per inbox: a sign-up whose address reaches an inbox that already has an account is refused here,
+    // before Neon Auth (which only refuses the exact same address)
+    if (path === 'sign-up/email' && email) {
+      return locked(`email:${emailKey(email)}`, async () => {
+        if ((await emailIndex())[emailKey(email)]) return send(res, 409, { code: 'EMAIL_IN_USE', message: 'An account already uses this email address. Sign in instead.' });
+        return forward(req, res, path, { headers, body, token, email });
+      });
+    }
+    return forward(req, res, path, { headers, body, token, email });
+  }
+
+  async function forward(req, res, path, { headers, body, token, email }) {
+    const r = await fetchImpl(`${baseUrl()}/${path}`, { method: req.method, headers, body, redirect: 'manual' });
     if (path === 'sign-out' && token) sessions.delete(tokenKey(token));
     const out = { 'Content-Type': r.headers.get('content-type') || 'application/json', 'Cache-Control': 'no-store' };
     const cookies = (r.headers.getSetCookie?.() || []).map(firstParty);
     if (cookies.length) out['Set-Cookie'] = cookies;
+    const buf = Buffer.from(await r.arrayBuffer());
+    if (r.ok && (path === 'sign-up/email' || path === 'sign-in/email')) { try { remember(email, JSON.parse(buf.toString('utf8'))?.user?.id); } catch {} }
     res.writeHead(r.status, out);
-    res.end(Buffer.from(await r.arrayBuffer()));
+    res.end(buf);
   }
 
   const slotName = (user, slot) => `acct/${user}/${slot}`;

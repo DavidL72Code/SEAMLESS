@@ -628,6 +628,8 @@ dialog[open]::backdrop { background: var(--scrim); }
 .field-err:empty { display: none; }
 .auth-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 4px 0; }
 .sync-state { color: var(--ink-2); }
+.mem-row { display: flex; align-items: center; gap: 8px; justify-content: flex-end; text-align: right; }
+.remembered { display: flex; gap: 6px; align-items: flex-start; margin-top: 10px; }
 .sync-state.bad { color: var(--bad); }
 .set-list { border-radius: var(--r-m); background: var(--bg-2); overflow: hidden; }
 .set-row { display: flex; align-items: center; gap: 16px; min-height: 52px; padding: 4px 8px 4px 16px; font-size: 0.9375rem; font-weight: 500; }

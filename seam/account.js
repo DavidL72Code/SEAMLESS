@@ -14,7 +14,7 @@
   const STORES = { items: 'id', charts: 'key', media: 'key' };
   const LS_KEYS = ['seam_outfits', 'seam_days', 'seam_plans', 'seam_worn', 'seam_swaps', 'seam_audience', 'seam_unit', 'seam_lang', 'seam_theme',
     'seam_cal_view', 'seam_daily_city', 'seam_daily_notify', 'seam_daily_on', 'seam_daily_wake', 'seam_username', 'seam_email', 'seam_public',
-    'seam_published_user', 'seam_profile_token', 'seam_avatar', 'seam_me_photo'];
+    'seam_published_user', 'seam_profile_token', 'seam_avatar', 'seam_me_photo', 'seam_memory'];
   const SYNC = 'seam_sync', TOMBSTONE_DAYS = 90;
   const raw = { put: DB.put, putMany: DB.putMany, del: DB.del, all: DB.all };
   const lsGet = Storage.prototype.getItem, lsSet = Storage.prototype.setItem, lsRem = Storage.prototype.removeItem;

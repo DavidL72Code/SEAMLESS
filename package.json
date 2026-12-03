@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
     "start": "python3 -m http.server 8000 --bind 127.0.0.1",
-    "test:unit": "node --test tests/switchback-core.test.mjs tests/seam-core.test.mjs tests/gemini-fallback.test.mjs tests/links.test.mjs tests/stores.test.mjs tests/style.test.mjs tests/tryon.test.mjs tests/guard.test.mjs tests/daily.test.mjs tests/gcal.test.mjs tests/spotter-core.test.mjs tests/spotter-agents.test.mjs tests/store.test.mjs tests/account.test.mjs tests/account-merge.test.mjs tests/daily-hub.test.mjs",
+    "test:unit": "node --test tests/switchback-core.test.mjs tests/seam-core.test.mjs tests/gemini-fallback.test.mjs tests/links.test.mjs tests/stores.test.mjs tests/style.test.mjs tests/tryon.test.mjs tests/guard.test.mjs tests/daily.test.mjs tests/gcal.test.mjs tests/spotter-core.test.mjs tests/spotter-agents.test.mjs tests/store.test.mjs tests/account.test.mjs tests/account-merge.test.mjs tests/daily-hub.test.mjs tests/wanted.test.mjs tests/plan-repair.test.mjs",
     "test:e2e": "node tests/e2e-switchback.mjs && node tests/e2e-seam.mjs && node tests/e2e-people.mjs && node tests/e2e-spotter.mjs",
     "test:live": "node tests/live-check.mjs",
     "test": "npm run test:unit && npm run test:e2e"
